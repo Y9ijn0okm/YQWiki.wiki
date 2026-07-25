@@ -54,22 +54,21 @@ __NOTOC__
 
 === ブランチの結合 <code>git merge</code> ===
 * 例 : <code>git merge aaa</code>
-** aaaブランチに現在のブランチを結合する。今bbbブランチに居るならbbbブランチがaaaブランチに合体される。bbbブランチは実質消える。
+** aaaブランチに現在のブランチを結合する。今bbbブランチに居るならbbbブランチがaaaブランチに合体される。
 
 === リモート追跡ブランチの更新 <code>git fetch</code> ===
 * 例 : <code>git fetch origin bbb</code>
-** githubのbbbというブランチをリモート追跡ブランチに複製する
+** githubのbbbというブランチをリモート追跡ブランチとして複製する
 *** originにbbbというブランチがないと<code>atal: couldn't find remote ref bbb</code>というエラーが出る
-* 例 : <code>git fetch https://github.com/uuu/rrr bbb</code>
-** originのbbbという名前のリモート追跡ブランチのに複製する
+<!--* 例 : <code>git fetch https://github.com/uuu/rrr bbb</code> -->
+<!--** originのbbbブランチでbbbリモート追跡ブランチを上書き -->
 
 === リモートリ追跡ブランチを最新の状態してそれを今のブランチに統合する <code>git pull</code> ===
 <blockquote>
 fetchとmergeの組み合わせたのがpull
 </blockquote>
-* 例 : <code>git pull origin</code>
-** githubにあるリポジトリのブランチをローカルのリモート追跡ブランチにコピーする
-
+* 例 : <code>git pull origin aaa</code>
+** aaaという名前のリモート追跡ブランチを更新してそれを現在のブランチに結合
 
 <!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
 <br><br>
