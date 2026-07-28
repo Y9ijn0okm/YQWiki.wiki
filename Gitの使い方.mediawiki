@@ -30,7 +30,7 @@ __NOTOC__
 * 例 : <code>git remote add origin https://github.com/uuu/rrr</code>
 ** 分かりやすいようにざっくり言うと<nowiki>https://github.com/uuu/rrr</nowiki>がoriginに代入される。(origin = <nowiki>https://github.com/uuu/rrr</nowiki> になる)
 ** 厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリとして<nowiki>https://github.com/uuu/rrr</nowiki>をoriginという名前で登録しているといった感じなのでURLの代わりとして使えないことがある。<br/>例えばcloneは全く関係のないリポジトリについてのことなのでoriginが使えない。
-** originのところは何でもいい。origin1だったりmainoriginだったり好きな名前にするといい。
+** 名前を変えれば複数登録できる。originという名前は使わなくてもいい。origin1だったりmainoriginだったり好きな名前にするといい。
 <!--:: 厳密に言うと代入ではない。ローカルリポジトリが使用するリモートリポジトリの接続先として<nowiki>https://github.com/uuu/rrr</nowiki>をoriginという名前で登録しているといった感じなのでURLの代わりとして使えないことがある。-->
 
 === ローカルリポジトリの新しい変更履歴をリモートリポジトリへ送信する ===
