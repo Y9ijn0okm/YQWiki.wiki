@@ -34,9 +34,12 @@ __NOTOC__
 <!--厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリとして<nowiki>https://github.com/uuu/rrr</nowiki>をoriginという名前で登録しているといった感じなのでURLの代わりとして使えないことがある。<br/>例えばclone originは全く関係のないリポジトリについてのことなのでできない。-->
 
 === ローカルリポジトリの新しい変更履歴をリモートリポジトリへ送信する ===
-* 例 : <code>git push https://github.com/uuu/rrr.git</code>
-** この場合uuuさんが所有するrrrリポジトリに自分のリポジトリの情報が送信される。
+* 例1 : <code>git push https://github.com/uuu/rrr.git</code>
+** この場合リモートリポジトリであるrrrの全てのブランチが自分のローカルリポジトリのブランチを使って更新される。
 ** rrrリポジトリへの編集権限がないと<code>fatal: unable to access 'https://github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
+* 例2 : <code>git push origin main</code>
+** この場合originのmainブランチにローカルリポジトリのmainブランチのコミットが送信される。
+** origin mainがorigin fooならローカルもfooブランチが使われる。
 * <code>--mirror</code>オプション : リモートリポジトリをローカルリポジトリに置き換える。
 ** 例 : <code>git push --mirror https://github.com/uuu/rrr.git</code>
 ** ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
@@ -67,7 +70,7 @@ __NOTOC__
 
 === ブランチの結合 <code>git merge</code> ===
 * 例 : <code>git merge aaa</code>
-** 現在のブランチにaaaブランチを結合する。今bbbブランチに居るならaaaブランチがbbbブランチに合体される。
+** 現在のブランチにaaaブランチを結合する。今bbbブランチに居るならaaaブランチがbbbブランチに統合される。
 
 === リモート追跡ブランチの更新 <code>git fetch</code> ===
 * 例 : <code>git fetch origin bbb</code>
