@@ -29,14 +29,18 @@ __NOTOC__
 === リモートリポジトリのURLを登録する <code>git remote add</code> ===
 * 例 : <code>git remote add origin https://github.com/uuu/rrr</code>
 ** 分かりやすいようにざっくり言うと<nowiki>https://github.com/uuu/rrr</nowiki>がoriginに代入される。(origin = <nowiki>https://github.com/uuu/rrr</nowiki> になる)
-** 厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリの枠にoriginという名前で<nowiki>https://github.com/uuu/rrr</nowiki>を登録している、といった感じなのでURLの代わりとして使えないことがある。<br/>例えばcloneは今のローカルリポジトリとは全く関係のないリモートリポジトリについてのことなのでoriginが使えない。
+** 厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリの枠にoriginという名前で<nowiki>https://github.com/uuu/rrr</nowiki>を登録している、といった感じなのでURLの代わりとして使えないことがある。<br/>例えばclone originは今のローカルリポジトリとは全く関係のないのでできない。
 ** 名前を変えれば複数登録できる。originという名前は使わなくてもいい。origin1だったりmainoriginだったり好きな名前にするといい。
-<!--厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリとして<nowiki>https://github.com/uuu/rrr</nowiki>をoriginという名前で登録しているといった感じなのでURLの代わりとして使えないことがある。<br/>例えばcloneは全く関係のないリポジトリについてのことなのでoriginが使えない。-->
+<!--厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリとして<nowiki>https://github.com/uuu/rrr</nowiki>をoriginという名前で登録しているといった感じなのでURLの代わりとして使えないことがある。<br/>例えばclone originは全く関係のないリポジトリについてのことなのでできない。-->
 
 === ローカルリポジトリの新しい変更履歴をリモートリポジトリへ送信する ===
-* 例 : <code>git push --mirror https://github.com/uuu/rrr.git</code>
+* 例 : <code>git push https://github.com/uuu/rrr.git</code>
 ** この場合uuuさんが所有するrrrリポジトリに自分のリポジトリの情報が送信される。
 ** rrrリポジトリへの編集権限がないと<code>fatal: unable to access 'https://github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
+* <code>--mirror</code>オプション : リモートリポジトリをローカルリポジトリに置き換える。
+** 例 : <code>git push --mirror https://github.com/uuu/rrr.git</code>
+** ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
+
 
 <!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
 <br><br>
@@ -44,7 +48,7 @@ __NOTOC__
 <blockquote>
    ブランチ : 作業の歴史からなる世界線みたいなもの。基本は1つだけど枝分かれすることがある。<br/>
    ┗ 何に使うの? : リリース時に実装されるか分からない試験的な作業をするときとかメインのバージョン。<br/>
-   沢山作られるようなものではない。ブランチは多くても5つくらいに収まると思う
+   個人で開発してるなら多くても5つくらいに収まると思う。
 </blockquote>
 
 === ブランチの作成\名称変更 <code>git branch</code> ===
@@ -63,7 +67,7 @@ __NOTOC__
 
 === ブランチの結合 <code>git merge</code> ===
 * 例 : <code>git merge aaa</code>
-** aaaブランチに現在のブランチを結合する。今bbbブランチに居るならbbbブランチがaaaブランチに合体される。
+** 現在のブランチにaaaブランチを結合する。今bbbブランチに居るならaaaブランチがbbbブランチに合体される。
 
 === リモート追跡ブランチの更新 <code>git fetch</code> ===
 * 例 : <code>git fetch origin bbb</code>
