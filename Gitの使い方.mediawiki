@@ -23,7 +23,7 @@ __NOTOC__
 === リモートリポジトリをローカルにコピーする <code>git clone</code> ===
 * 例 : <code>git clone https://github.com/uuu/rrr</code>
 ** uuuさんのrrrリポジトリがこのコマンドを実行した場所に複製される。
-* <code>--bare</code>オプションを付けるとgitファイルだけが複製される。例 : <code>git clone  https://github.com/uuu/rrr</code>
+* <code>--bare</code>オプションを付けるとgitファイルだけが複製される。例 : <code>git clone --bare https://github.com/uuu/rrr</code>
 
 === リモートリポジトリのURLを短縮する <code>git remote add</code> ===
 * 例 : <code>git remote add origin https://github.com/uuu/rrr</code>
