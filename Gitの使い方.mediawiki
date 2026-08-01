@@ -16,7 +16,7 @@ __NOTOC__
 :# 隠しファイルを表示する設定にして.gitがないかを確認。なければ<code>git init</code>をターミナルに書いてEnter。
 :# <code>git commit -m "first commit"</code>をターミナルに書いてEnter。first commitの部分は好きなように変えてもいい。
 :# <code>git branch -M main</code>をターミナルに書いてEnter。
-:# <code>git remote add origin https://github.com/uuu/rrr.git</code>をターミナルに書いてEnter。https://github.com/uuu/rrrの部分はさっき作ったリポジトリのURLに変更してください。
+:# <code>git remote add origin https://github.com/uuu/rrr.git</code>をターミナルに書いてEnter。<nowiki>https://github.com/uuu/rrr</nowiki>の部分はさっき作ったリポジトリのURLに変更してください。
 :# <code>git push -u origin main</code>をターミナルに書いてEnter。これが無事に終わるとgithubにローカルのファイルがgithubに登録される
 
 <br>
