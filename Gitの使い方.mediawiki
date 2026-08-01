@@ -13,8 +13,21 @@ __NOTOC__
 :# リポジトリの設定を好きなようにしたらリポジトリを作成。全部後でも変更できるので名前書いて公開か非公開かを決めるだけでいい。
 * ターミナルでやること
 :# まずターミナルを開く。エクスプローラーでgithubに置きたいファイルのルートディレクトリに移動して、そこで右クリック→ターミナルで開く
-:# 隠しファイルを表示する設定にして.gitがないかを確認。なければ<code>git init</code>をターミナルにコピペしてEnter。
-:# <code>git commit -m "first commit"</code>をターミナルにコピペしてEnter。first commitの部分は好きなように変えてもいい。
-:# <code>git branch -M main</code>をターミナルにコピペしてEnter。
-:# <code>git remote add origin https://github.com/uuu/rrr.git</code>をターミナルにコピペしてEnter。https://github.com/uuu/rrrの部分はさっき作ったリポジトリのURLに変更すること。
-:# <code>git push -u origin main</code>をターミナルにコピペしてEnter。これが無事に終わるとgithubにローカルのファイルがgithubに登録される
+:# 隠しファイルを表示する設定にして.gitがないかを確認。なければ<code>git init</code>をターミナルに書いてEnter。
+:# <code>git commit -m "first commit"</code>をターミナルに書いてEnter。first commitの部分は好きなように変えてもいい。
+:# <code>git branch -M main</code>をターミナルに書いてEnter。
+:# <code>git remote add origin https://github.com/uuu/rrr.git</code>をターミナルに書いてEnter。https://github.com/uuu/rrrの部分はさっき作ったリポジトリのURLに変更してください。
+:# <code>git push -u origin main</code>をターミナルに書いてEnter。これが無事に終わるとgithubにローカルのファイルがgithubに登録される
+
+<br>
+== githubにあるリポジトリを自分のPCにコピーして、自分のリポジトリとしてgithubに登録する ==
+* ブラウザでやること
+:# [[https://github.com/]]にログインする
+:# 右上の+ボタンからNew repositoryを選択、または[[https://github.com/new]]にアクセス
+:# リポジトリの設定を好きなようにしたらリポジトリを作成。
+*ターミナルで
+:# <code>git clone https://github.com/uuu/rrr</code>をターミナルに書いてEnter。<nowiki>https://github.com/uuu/rrr</nowiki>のところはコピーしたいリポジトリのURLに変えてください。<br>これでこのコマンドを実行した場所にリポジトリがコピーされます。
+:# <code>git remote add origin https://github.com/uuu/rrr.git</code>をターミナルに書いてEnter。https://github.com/uuu/rrrの部分はさっき作ったリポジトリのURLに変更してください。
+:# <code>git branch</code>をターミナルにコピペしてEnter。ブランチの一覧が出てくる。
+:# <code>git push -u origin main</code>をターミナルに書いてEnter。mainのところを<code>git branch</code>で出てきたものに変える。mainがあればそのままでいい。これが無事に終わるとgithubにローカルのファイルがgithubに登録される。
+
