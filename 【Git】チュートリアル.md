@@ -95,7 +95,7 @@
    <details>
    <summary><code>ターミナルで開く</code>を押すと作業ディレクトリがターミナルを開いたディレクトリになった状態でPowerShellが出てくる</summary>
 
-   ![20260828181216](https://github.com/user-attachments/assets/db251656-b67e-43b8-9b42-473628d88271)
+   ![20260828181644](https://github.com/user-attachments/assets/3f9892ed-1cc5-4afc-a8de-678774d3c3e8)
    </details>
 
 </td></table>
