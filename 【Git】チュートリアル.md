@@ -13,14 +13,28 @@
 <br>
 
 <details>
-   <summary>【1】コマンドラインの準備</summary>
+   <summary>【1】ウィンドウの準備</summary>
 
 <table><td>
 
-## 1. シェルを開く
+## 1. エクスプローラーを開く
+- これいる？
+- プログラムがある場所を開いてください<br>例 : <img width="1224" height="607" alt="20260829010712" src="https://github.com/user-attachments/assets/fc839d74-a13e-4c5c-ad36-6420228125cb" />
+#### やり方
+1. エクスプローラーを開く
+   > エクスプローラーのアイコンはこれ → <img width="35" height="32" alt="image" src="https://github.com/user-attachments/assets/cc25a8a9-a7a3-40c8-8a5a-a8f093b0eb66" />
+2. プログラムがある場所まで移動する
+   > 意味がわかんないっぴって人は...もうちょっとパソコンに慣れてからまたここに来よう。
+
+<br>
+</td></table>
+
+<table><td>
+
+## 2. シェルを開く
 - このウィンドウを出したい<br><img width="1127" height="211" alt="20260828191636" src="https://github.com/user-attachments/assets/9ebf13f5-0df6-4d4a-9a12-b2c46287be44" />
 
-#### やり方
+#### 開き方
 1. 
    <details open>
    <summary>タスクバーにあるWindowsマークを<code>右クリック</code> → <code>ターミナル</code>を選ぶ</summary>
@@ -32,10 +46,9 @@
 <br>
 <table><td>
 
-## 2. シェルプロセスの作業ディレクトリ（カレントディレクトリ）をプログラムがあるディレクトリに変更する
+## 3. シェルプロセスの作業ディレクトリ（カレントディレクトリ）をプログラムがあるディレクトリに変更する
 - シェルの作業ディレクトリとプログラムのディレクトリを一緒にしたい<br><img width="1138" height="300" alt="20260828204353" src="https://github.com/user-attachments/assets/22eb018e-c8b5-4be7-bc3a-7529875d4988" />
    > エクスプローラーの方はC:とUsersが省略されてますね<br>
-   > ちなみにエクスプローラーは上の画像の下側に写ってるやつのこと。タスクバーとかでのアイコンはこれ → <img width="35" height="32" alt="image" src="https://github.com/user-attachments/assets/cc25a8a9-a7a3-40c8-8a5a-a8f093b0eb66" />
 
 #### やり方
 1. 
@@ -95,7 +108,7 @@
 ## 1. gitディレクトリを作成
 - gitディレクトリは<code>.git</code>という名前の隠しフォルダだよ<br><img width="1224" height="264" alt="20260828215650" src="https://github.com/user-attachments/assets/c9413597-9e4b-4313-92b8-564860133147" />
 
-#### 開き方
+#### 作り方
 1. 
    <details>
       <summary>シェルに<code>git init</code>と入力</summary>
