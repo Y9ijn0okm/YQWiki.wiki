@@ -19,7 +19,7 @@
 
 ## 1. エクスプローラーを開く
 - これいる？
-- プログラムがある場所を開いてください<br>例 : ![20260829010712](https://github.com/user-attachments/assets/fc839d74-a13e-4c5c-ad36-6420228125cb)
+- プログラムがある場所を開いてください<br>私はこのフォルダを使ってチュートリアルをやります<br>![20260829010712](https://github.com/user-attachments/assets/fc839d74-a13e-4c5c-ad36-6420228125cb)
 #### やり方
 1. エクスプローラーを開く
    > エクスプローラーのアイコンはこれ → ![image](https://github.com/user-attachments/assets/cc25a8a9-a7a3-40c8-8a5a-a8f093b0eb66)
