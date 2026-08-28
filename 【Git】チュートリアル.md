@@ -134,6 +134,7 @@
 
       ![image](https://github.com/user-attachments/assets/a305e49f-bbd9-4dc6-8c9b-b938bb32fbda)
 
+      > ついでにファイル名拡張子も有効にしておこう。
 
       > チェックがついているのに見えないときは<code>Initialized empty Git repository in :</code>の後ろに続くアドレスとエクスプローラーで表示されているアドレスが同じか確認しよう。
 
@@ -148,23 +149,43 @@
 - 全部上手く行けばシェルがこんな感じになる<br>![20260828233307](https://github.com/user-attachments/assets/4ce13c65-bf18-4725-a9ed-630d7f5d3d07)
 
 #### やり方
-1. 
+1.
+   <details>
+      <summary>Gitで管理したくないファイルを指定する</summary>
+
+      - 外部から入手したパッケージやモジュール、公開してはいけないトークン等が入っているフォルダ又はファイルを無視リストに登録します。
+      - 管理したくないファイルがなければここは飛ばして大丈夫です。
+      - <code>.gitignore</code>というファイルを作ってください。<br>
+      ![20260829082844](https://github.com/user-attachments/assets/8f06523e-4f5f-4fdc-a583-67fc08111170)
+      ![image](https://github.com/user-attachments/assets/d94b7034-e72c-4e97-a293-bd32cb385f10)
+      ![20260829082908](https://github.com/user-attachments/assets/ad0815c1-e438-4255-95e7-ee26dacb41d7)
+      > <code>拡張子を変更すると、ファイルが使えなくなる可能性があります。変更しますか？</code>という警告が出ますがこれは<code>はい</code>を選んでも大丈夫です。
+      - 作ったらそれをテキストエディタやVSCodeなどで開いて管理したくないファイルの名前を書きましょう 例 : <br>
+      ![20260829083813](https://github.com/user-attachments/assets/cdfa6354-3794-491d-b4fd-8ed0e741f4a5)
+      > <code>Ctrlキー + Sキー</code>で保存ができます。
+
+   </details>
+
+2. 
    <details>
       <summary><code>git add .</code>でコミット予定のステージにファイルを追加する</summary>
 
       ![20260828234843](https://github.com/user-attachments/assets/9068df4e-278e-48e7-a819-f5d505d0fd12)
 
-      - 成功すると特に何も表示されない
+      > 成功すると特に何も表示されない
+
+      > <code>.</code>は全てのファイルを意味しています。
    </details>
 
 2. 
    <details>
       <summary><code>git commit</code>でファイルの追加を記録する</summary>
 
-      - <code>-m</code>のオプションをつけてコミットの内容も一緒に記述しないとvimエディタで書かされるので付けよう。<br>
-      - <code>first commit</code>のところは好きな内容に変えても大丈夫です。<br>
-
       ![20260828235114](https://github.com/user-attachments/assets/d0c768d4-252c-44ff-85d3-5133f8d8d5c4)
+
+      > <code>-m</code>のオプションをつけてコミットの内容も一緒に記述しないとvimエディタで書かされるので付けよう。<br>
+      > <code>first commit</code>のところは好きな内容に変えても大丈夫です。
+
    </details>
 
 </td></table>
