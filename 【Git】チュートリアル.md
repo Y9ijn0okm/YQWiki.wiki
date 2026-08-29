@@ -147,7 +147,7 @@
 <table><td>
 
 ## 2. リポジトリにファイルを登録する
-- 全部上手く行けばシェルがこんな感じになる<br>![20260828233307](https://github.com/user-attachments/assets/4ce13c65-bf18-4725-a9ed-630d7f5d3d07)
+- 全部上手く行けばシェルがこんな感じになる<br>![20260828233307](https://github.com/user-attachments/assets/3fc2f7fe-d51c-430d-946c-f2453504a131)
 
 #### やり方
 1.
@@ -191,6 +191,18 @@
 
 </td></table>
 
+<table><td>
+
+##  ブランチの名前を変える
+- 初期のブランチ名はmasterですが、最近はそれが単語の意味的によろしくないとされています。<br>![image](https://github.com/user-attachments/assets/501938cc-0548-4b06-ad17-6c6b14e9ef74)
+
+#### やり方
+1. <code>git branch</code>で現在のブランチの一覧が出ます。
+2. <code>* master</code>と表示されたら<code>git branch -M main</code>でブランチの名前をmasterからmainに変更しましょう。
+3. もう一度<code>git branch</code>とすると変更を確認できます。<br>
+
+</td></table>
+
 </details>
 
 
@@ -203,7 +215,7 @@
 <table><td>
 
 ## 1. リモートリポジトリを作成する
-リモートリポジトリ、ローカルリモートリポジトリについてはここの単語の意ってとこを見てください[[【Git】コマンド一覧と説明]]
+![image](https://github.com/user-attachments/assets/d0118c77-d318-44a9-adac-a1bd1d9804af)
 
 #### やり方
 1. [[https://github.com/]]にログインする
