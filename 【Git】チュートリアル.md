@@ -9,8 +9,7 @@
 もう一度クリックすると非表示になります
 </details>
 
-## Gitをダウンロードしよう
-もうやってあるなら飛ばしていいよ
+## Gitのダウンロード
 
 <details>
    <summary>【1】Gitのダウンロード</summary>
@@ -30,10 +29,23 @@
 </details>
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 ## 【チュートリアルその1】プログラムにリポジトリを追加してそれをGithubにコピーする
 コピーしたいプログラムがなければ適当な場所にフォルダとテキストファイルを作ってそれを代わりにしてやってください
 
 <br>
+
 
 <details>
    <summary>【1】ウィンドウの準備</summary>
@@ -41,43 +53,53 @@
 <table><td>
 
 ## 1. エクスプローラーを開く
-- プログラムがある場所を開いてください<br>私はこのフォルダを使ってチュートリアルをやります<br>![20260829010712](https://github.com/user-attachments/assets/fc839d74-a13e-4c5c-ad36-6420228125cb)
+プログラムがある場所を開きます
+<details>
+   <summary>私はこのフォルダを使ってチュートリアルをやります</summary>
+
+   ![20260829010712](https://github.com/user-attachments/assets/fc839d74-a13e-4c5c-ad36-6420228125cb)
+</details>
+
 #### やり方
 1. エクスプローラーを開く
    > エクスプローラーのアイコンはこれ → ![image](https://github.com/user-attachments/assets/cc25a8a9-a7a3-40c8-8a5a-a8f093b0eb66)
 2. プログラムがある場所まで移動する
-   > 意味がわかんないっぴって人は...もうちょっとパソコンに慣れてからまたここに来よう。
+   > エクスプローラーの操作方法くらいは分かってないと何もできないよ。
 
 <br>
-</td></table>
-
-<table><td>
 
 ## 2. シェルを開く
-- このウィンドウを出したい<br>![20260828191636](https://github.com/user-attachments/assets/9ebf13f5-0df6-4d4a-9a12-b2c46287be44)
+<details>
+   <summary>このウィンドウを出したい</summary>
+
+   ![20260828191636](https://github.com/user-attachments/assets/9ebf13f5-0df6-4d4a-9a12-b2c46287be44)
+</details>
 
 #### 開き方
 1. 
-   <details open>
+   <details>
    <summary>タスクバーにあるWindowsマークを<code>右クリック</code> → <code>ターミナル</code>を選ぶ</summary>
 
    ![20260828212610](https://github.com/user-attachments/assets/6f48c7e9-ffa8-4158-8ffa-04e26cf7e156)
    </details>
 
-</td></table>
-
 <br>
-<table><td>
 
 ## 3. シェルプロセスの作業ディレクトリ（カレントディレクトリ）をプログラムがあるディレクトリに変更する
-- シェルの作業ディレクトリとプログラムのディレクトリを一緒にしたい<br>![20260828204353](https://github.com/user-attachments/assets/22eb018e-c8b5-4be7-bc3a-7529875d4988)
+<details>
+   <summary>シェルの作業ディレクトリとプログラムのディレクトリを一緒にしたい</summary>
+
+   ![20260828204353](https://github.com/user-attachments/assets/22eb018e-c8b5-4be7-bc3a-7529875d4988)
+
    > エクスプローラーの方はC:とUsersが省略されてますね。
 
    > <code>C:\Users\Y9ijn0okm\source\repos\GitTutorial</code>のところとかは人によって違います。
 
+</details>
+
 #### やり方
 1. 
-   <details open>
+   <details>
    <summary>プログラムがあるディレクトリのアドレスをコピー</summary>
    アドレスのところで右クリックするとコピーができる<br>
 
@@ -85,8 +107,8 @@
    </details>
 
 2. 
-   <details open>
-   <summary>シェルの作業ディレクトリを変更する</summary>
+   <details>
+   <summary>cdを使ってシェルの作業ディレクトリを変更する</summary>
    <code>1. シェルを開くで</code>開いたシェルに<code>cd </code>を入力、その後ろにコピーしたアドレスを張り付けて<code>Enterキー</code>を押します<br>
 
    ![20260828191636](https://github.com/user-attachments/assets/9ebf13f5-0df6-4d4a-9a12-b2c46287be44)
@@ -100,20 +122,18 @@
    > ちなみにアドレスをコピーしなくてもエクスプローラーからディレクトリをシェルにドラッグ&ドロップすることでパスを張り付けることができます
    </details>
 
-</td></table>
-
 <br>
-<table><td>
 
 ## 【別のやり方】エクスプローラーからシェルを開く
 * シェルを開く、シェルの作業ディレクトリをプログラムがあるディレクトリに変更する、が一緒になったやり方
-1. プログラムがあるディレクトリで<code>右クリック</code> → <code>ターミナルで開く</code>
+1. 
    <details>
    <summary>プログラムがあるディレクトリで<code>右クリック</code></summary>
 
    ![20260828181216](https://github.com/user-attachments/assets/0433378f-92f8-4eb0-8c87-8233d2e39df3)
    </details>
 
+2. 
    <details>
    <summary><code>ターミナルで開く</code>を押すと作業ディレクトリがターミナルを開いたディレクトリになった状態でPowerShellが出てくる</summary>
 
@@ -128,13 +148,47 @@
 
 
 
+
+
+
+
 <details>
-   <summary>【2】リポジトリの用意</summary>
+   <summary>【2】ユーザー名の設定をする</summary>
+
+<table><td>
+
+## 1. メールアドレスとユーザー名を入力する
+1. シェルに<code>git config --global user.email "you@example.com"</code>と<code>git config --global user.name "Your Name"</code>を入力
+   ![image](https://github.com/user-attachments/assets/642f7993-06cf-4cd0-8e2f-05eabc13e8f2)
+
+   you@example.comとYour Nameのところは自分の好きなようにして変えてください。<br>
+   ちなみにこの二つは後々出てくるコミットのときに使われます。<br>
+   コミットした人としてGithubでこのように表示されます。<br>
+   <table><td>
+
+   ![image](https://github.com/user-attachments/assets/9ff6fb8d-a39e-4655-ab5b-1c975bbd71e8)
+   </td></table>
+
+   > ちなみはGitとGithubの連携に関係してません。
+</td></table>
+</details>
+
+
+
+
+
+
+<details>
+   <summary>【3】リポジトリの用意</summary>
 
 <table><td>
 
 ## 1. gitディレクトリを作成
-- gitディレクトリは<code>.git</code>という名前の隠しフォルダだよ<br>![20260828215650](https://github.com/user-attachments/assets/c9413597-9e4b-4313-92b8-564860133147)
+<details>
+   <summary>gitディレクトリは<code>.git</code>という名前の隠しフォルダだよ</summary>
+
+   ![20260828215650](https://github.com/user-attachments/assets/c9413597-9e4b-4313-92b8-564860133147)
+</details>
 
 #### 作り方
 1. 
@@ -146,9 +200,7 @@
       <code>Initialized empty Git repository in :</code>が表示されていれば大丈夫
    </details>
 
-<code>Initialized empty Git repository in :</code>と表示されたのに<code>.git</code>フォルダが見つからないとき
-
-1. 
+2. 
    <details>
       <summary>隠しフォルダを表示する設定に変更する</summary>
 
@@ -162,13 +214,10 @@
 
    </details>
 
-</td></table>
-
 <br>
-<table><td>
 
-## 2. リポジトリにファイルを登録する
-- 全部上手く行けばシェルがこんな感じになる<br>![20260828233307](https://github.com/user-attachments/assets/3fc2f7fe-d51c-430d-946c-f2453504a131)
+## 2. リポジトリにプログラムのファイルを登録する
+今のままだとリポジトリは空っぽ。空っぽだと意味がないのでファイルを追加します。
 
 #### やり方
 1.
@@ -199,7 +248,7 @@
       > <code>.</code>は全てのファイルを意味しています。
    </details>
 
-2. 
+3. 
    <details>
       <summary><code>git commit</code>でファイルの追加を記録する</summary>
 
@@ -210,17 +259,23 @@
 
    </details>
 
-</td></table>
+<details>
+   <summary>全部上手く行けばシェルがこんな感じになる</summary>
 
-<table><td>
+   ![20260828233307](https://github.com/user-attachments/assets/3fc2f7fe-d51c-430d-946c-f2453504a131)
+</details>
 
-##  ブランチの名前を変える
-- 初期のブランチ名はmasterですが、最近はそれが単語の意味的によろしくないとされています。<br>![image](https://github.com/user-attachments/assets/501938cc-0548-4b06-ad17-6c6b14e9ef74)
+<br>
+
+##  3. ブランチの名前を変える
+初期のブランチ名はmasterですが、最近はそれが単語の意味的によろしくないとされているので変えます。
 
 #### やり方
 1. <code>git branch</code>で現在のブランチの一覧が出ます。
 2. <code>* master</code>と表示されたら<code>git branch -M main</code>でブランチの名前をmasterからmainに変更しましょう。
 3. もう一度<code>git branch</code>とすると変更を確認できます。<br>
+![image](https://github.com/user-attachments/assets/501938cc-0548-4b06-ad17-6c6b14e9ef74)
+
 
 </td></table>
 
@@ -231,7 +286,7 @@
 
 
 <details>
-   <summary>【3】リモートリポジトリを作ってそれにローカルリポジトリをコピーする</summary>
+   <summary>【4】リモートリポジトリを作ってそれにローカルリポジトリをコピーする</summary>
 
 <table><td>
 
@@ -250,17 +305,26 @@
       全部後で変更可能なので適当にやってもいい。<code>Create repository</code>を押すと空のリモートリポジトリが出来上がる。
    </details>
 
-</td></table>
+<br>
 
-<table><td>
-
-## 2. リモートリポジトリへローカルリポジトリをコピーする
+## 2. ローカルリポジトリとリモートリポジトリを結合
 
 #### やり方
 1. <code>git remote add </code>でローカルリポジトリが使用するリモートリポジトリの枠へリモートリポジトリを追加する
    <code>origin</code>のところは好きなようにして大丈夫ですけどメジャーなのはoriginです。
    URLはさっき作ったリモートリポジトリのものにしてください。
-2. <code>git push -u origin master</code>
+2. <code>git push -u origin master</code>でローカルリポジトリをリモートリポジトリに転送する
+   <details>
+      <summary>GitとGithubの連携がされていないとGit Credential Managerが出てきて連携をさせられます</summary>
+
+      頑張ってこの画面にしよう<br>
+      ![image](https://github.com/user-attachments/assets/c79c5f28-4d50-4f1c-bdd5-bf1fd3008a50)
+   </details>
+   
+<br>
+
+## 3. Githubを確認する
+確認できたら【チュートリアルその1】は終わりです
 
 </td></table>
 
