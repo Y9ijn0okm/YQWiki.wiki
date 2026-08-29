@@ -1,5 +1,5 @@
 * Gitに一度も触ったことがない人向けの記事です
-* Windowsでの操作を前提としています
+* **Windowsでの操作を前提としています**
 * Gitはコマンドライン(コンソール or シェル or ターミナル)だけで全ての操作ができます
 * Gitのコマンドについて詳しく知りたい場合は[こっち](https://github.com/Y9ijn0okm/YQWiki/wiki/%E3%80%90Git%E3%80%91%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E4%B8%80%E8%A6%A7%E3%81%A8%E8%AA%AC%E6%98%8E)を見てください
 * [コマンド一覧と説明](https://github.com/Y9ijn0okm/YQWiki/wiki/%E3%80%90Git%E3%80%91%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E4%B8%80%E8%A6%A7%E3%81%A8%E8%AA%AC%E6%98%8E)の上にある[単語の意味]を記憶しておいた方が理解がしやすいと思います
@@ -8,6 +8,27 @@
 <summary>これクリックできます</summary>
 もう一度クリックすると非表示になります
 </details>
+
+## Gitをダウンロードしよう
+もうやってあるなら飛ばしていいよ
+
+<details>
+   <summary>【1】Gitのダウンロード</summary>
+<table><td>
+
+## 1. Gitのサイトからインストーラーをダウンロードする
+- ここからダウンロードできる[[https://git-scm.com/install/windows]]
+![image](https://github.com/user-attachments/assets/c840636e-7fc6-488e-a0af-edf8e3456318)
+- [Click here to download]ってやつをクリックするとダウンロードできる
+
+## 2. インストーラーを開く
+- これを開く<br>![image](https://github.com/user-attachments/assets/b6a4641e-f169-4663-93c2-707e648b1154)
+
+- 特にこだわりがないならnextを連打するだけでいい<br>![image](https://github.com/user-attachments/assets/8b6adf84-86a0-41d8-835c-a7f24f2138ba)
+
+</td></table>
+</details>
+
 
 ## 【チュートリアルその1】プログラムにリポジトリを追加してそれをGithubにコピーする
 コピーしたいプログラムがなければ適当な場所にフォルダとテキストファイルを作ってそれを代わりにしてやってください
