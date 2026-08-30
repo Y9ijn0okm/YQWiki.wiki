@@ -10,11 +10,10 @@
    > <code>リポジトリ</code> : プロジェクトの全てが詰まったフォルダみたいなもの。ブランチ、変更履歴、タグ、ソースコードなど作業の全てを含んでいる。<br/>
    > ┣ <code>リモートリポジトリ</code> : Github等、インターネット上にあるリポジトリ。<br/>
    > ┗ <code>ローカルリポジトリ</code> : 自分のパソコンにあるリポジトリ。<br/>
-   > <code>gitフォルダ, gitディレクトリ</code> : リポジトリの内、gitによって追加される変更履歴やブランチなどの情報を含んだファイルが入っているフォルダ。ワークツリーは含んでいない。<br/>
+   > <code>gitフォルダ, gitディレクトリ</code> : リポジトリの内、gitによって追加される変更履歴やブランチなどのデータが入っているディレクトリ。ワークツリーは含んでいない。<br/>
    > <code>作業ディレクトリ</code> : ソースコードが入っているディレクトリのこと。<br/>
    > <code>リリース</code> : プログラムをパッケージ化してユーザーが利用しやすいようにしたもの、又はすること。<br/>
    > <code>タグ</code> : 主にバージョン管理に使われる。完成したもしくは一区切りついたタイミングのプログラムを保持しておくことができる。リリースのときは必ず使う。<br/>
-   > <code>origin</code> : リモートリポジトリのニックネーム。詳しくは[リモートリポジトリを登録する]を見てください。<br/>
 <!--  -->
 
 <!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
@@ -23,15 +22,19 @@
 ## よく使うコマンド一覧と説明
 <!-- == Githubに情報等を送信する == ==  Githubから情報とかをダウンロードする == <br><br> -->
 ### Github関連
+   > <code>origin</code> : リモートリポジトリのニックネーム。詳しくは[リモートリポジトリを登録する]を見てください。<br/>
+
 <details>
    <summary><code>git clone</code> リモートリポジトリをローカルに複製する</summary>
 
-   * 例 : <code>git clone https://github.com/uuu/rrr</code>
+   ## <code>git clone</code>
+   #### 例
+   * <code>git clone https://github.com/uuu/rrr</code>
       * uuuさんのrrrリポジトリがこのコマンドを実行した場所に複製される。
-   * <code>--bare</code>オプションを付けるとワークツリーのないリポジトリ、gitディレクトリだけが複製される。
-      * 例 : <code>git clone --bare https://github.com/uuu/rrr</code>
+
+   * <code>git clone --bare https://github.com/uuu/rrr</code>
+      * <code>--bare</code> : ワークツリーのないリポジトリ、gitディレクトリだけを複製する。
       * 通常の作業には使えないのでただgitファイルが欲しいときに使う。
-   * 既にclone等で持ってきたローカルリポジトリがあり、それをリモートリポジトリで更新したい場合は<code>git pull</code>を使う。
 
    ---
 
@@ -40,7 +43,9 @@
 <details>
    <summary><code>git remote add</code> リモートリポジトリを登録する</summary>
 
-   * 例 : <code>git remote add origin https://github.com/uuu/rrr</code>
+   ## <code>git remote add </code>
+   #### 例
+   * <code>git remote add origin https://github.com/uuu/rrr</code>
       * 分かりやすいようにざっくり言うと<nowiki>https://github.com/uuu/rrr</nowiki>がoriginに代入される。(origin = <nowiki>https://github.com/uuu/rrr</nowiki> になる)
       * 厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリの枠にoriginという名前で<nowiki>https://github.com/uuu/rrr</nowiki>を登録している、といった感じなのでURLの代わりとして使えないことがある。
          * 例えばclone originはリモートに関する設定を参照する仕組みがないのでできない。
@@ -53,22 +58,28 @@
 <details>
    <summary><code>git push</code> ローカルリポジトリのブランチにあるコミットを対応するリモートリポジトリのブランチへ送信する</summary>
 
-   * 例1 : <code>git push origin main</code>
+   ## <code>git push</code>
+   #### 例
+   * <code>git push origin main</code>
       * この場合ローカルリポジトリのmainブランチのコミットがリモートリポジトリであるoriginのmainブランチに送信される。
       * origin mainがorigin fooならローカルとリモートどっちもfooブランチが使われる。
-   * 例1 : <code>git push origin</code>
+      * 送信先のリポジトリへの編集権限がないと<code>fatal: unable to access 'https://github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
+
+   * <code>git push origin</code>
       * この場合は今居るブランチを使ってそれに対応するoriginのブランチが更新される。
-   * 例3 : <code>git push</code>
+   * <code>git push</code>
       * 上流ブランチの設定がされている場合はそのブランチになる。
-   * originの部分はURLでもいい。
-   * 送信先のリポジトリへの編集権限がないと<code>fatal: unable to access 'https://github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
-   * <code>--mirror</code>オプション : リモートリポジトリをローカルリポジトリに置き換える。
-      * 例 : <code>git push --mirror https://github.com/uuu/rrr.git</code>
+      * originの部分はURLでもいい。
+
+   * <code>git push --mirror https://github.com/uuu/rrr.git</code>
+      * <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
       * ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
-   * <code>--all</code>オプション : 全ブランチを対象にする。
-      * 例 : <code>git push origin --all</code>
-   * <code>-u</code>オプション : upstreamを設定するする
-      * 例 : <code>git push -u origin main</code>
+
+   * <code>git push origin --all</code>
+      * <code>--all</code> : 全ブランチを対象にする。
+
+   * <code>git push -u origin main</code>
+      * <code>-u</code> : upstreamを設定するする
 
    ---
 
@@ -81,10 +92,15 @@
 ### ローカルリポジトリ関連
 
 <details>
-   <summary><code>git init</code> gitリポジトリを作成する</summary>
+   <summary><code>git init</code> gitディレクトリを作成する</summary>
 
-   * このコマンドを実行したフォルダに.gitディレクトリを追加する。
+   ## <code>git init</code>
+   #### 例
+   * <code>git init</code>
+      * このコマンドを実行したフォルダに.gitディレクトリを追加する。
       * gitのコマンドのほぼ全ては.gitディレクトリがないと<code>fatal: not a git repository (or any of the parent directories): .git</code>みたいなエラー吐かれて動かないのでまず最初に実行しよう。
+
+   ---
 
 </details>
 
@@ -100,49 +116,73 @@
 <details>
    <summary><code>git branch</code> ブランチの作成\名称変更</summary>
 
-   * 例 : <code>git branch aaa</code>
+   ## <code>git branch</code>
+   #### 例
+   * <code>git branch aaa</code>
       * 新しくaaaというブランチを作る
       * ブランチの移動はされない。
-   * <code>-M</code>のオプションを付けると現在のブランチの名前が指定した名前へ強制的に変更される。同名のブランチがあったら上書きされるので注意。
-      * 例 : <code>git branch -M bbb</code> aaaという名前のブランチに居る状態でやるとaaaがbbbに変更される。
+
+   * <code>git branch -M bbb</code>
+      * <code>-M</code> : 現在のブランチの名前が指定した名前へ強制的に変更される。
+      * aaaという名前のブランチに居る状態でやった場合aaaがbbbに変更される。
+      * 同名のブランチがあったらそれが上書きされるので注意。
+
+   ---
 
 </details>
 
 <details>
    <summary><code>git switch</code> ブランチの移動</summary>
 
-   * 例 : <code>git switch aaa</code>
+   ## <code>git switch</code>
+   #### 例
+   * <code>git switch aaa</code>
       * aaaという名前のブランチがあればそこに移動する。なければ<code>fatal: invalid reference: aaa</code>(何かが間違っていて失敗した)というエラーが出る
-   * <code>-c</code>のオプションを付けると新しくブランチを作ってからそこに移動する。
-      * 例 : <code>git switch -c bbb</code> bbbという名前のブランチを新しく作ってからそこに移動される。
-         * 既に存在しているブランチを指定している場合は<code>fatal: a branch named 'bbb' already exists</code>というエラーが出る
+
+   * <code>git switch -c bbb</code> bbbという名前のブランチを新しく作ってからそこに移動される。
+      * <code>-c</code> : 新しくブランチを作ってからそこに移動する。
+      * 既に存在しているブランチを指定している場合は<code>fatal: a branch named 'bbb' already exists</code>というエラーが出る
+
+   ---
 
 </details>
 
 <details>
    <summary><code>git merge</code> ブランチの結合</summary>
 
-   * 例 : <code>git merge aaa</code>
+   ## <code>git merge</code>
+   #### 例
+   * <code>git merge aaa</code>
       * 現在のブランチにaaaブランチを結合する。今bbbブランチに居るならaaaブランチがbbbブランチに統合される。
+
+   ---
 
 </details>
 
 <details>
    <summary><code>git fetch</code> リモート追跡ブランチの更新</summary>
 
-   * 例 : <code>git fetch origin bbb</code>
+   ## <code>git fetch</code>
+   #### 例
+   * <code>git fetch origin bbb</code>
       * originのbbbブランチを使ってリモートにあるorigin/bbbというリモート追跡ブランチを更新する
-         * originにbbbブランチがないと<code>fatal: couldn't find remote ref bbb</code>というエラーが出る
+      * originにbbbブランチがないと<code>fatal: couldn't find remote ref bbb</code>というエラーが出る
+
+   ---
 
 </details>
 
 <details>
    <summary><code>git pull</code> リモートリ追跡ブランチを最新の状態してそれを今のブランチに統合する</summary>
 
+   ## <code>git pull</code>
    > fetchとmergeの組み合わせたのがpull。基本はmergeだが設定によってはrebaseになる場合がある。
 
-   * 例 : <code>git pull origin aaa</code>
+   #### 例
+   * <code>git pull origin aaa</code>
       * aaaという名前のリモート追跡ブランチを更新してそれを現在のブランチに結合
+
+   ---
 
 </details>
 
@@ -155,25 +195,32 @@
    > <code>ステージングエリア</code> : 別名ステージ。次のコミットに含める変更を一時的に保存するエリア。Gitはステージングエリアにあるファイルしかコミットしてくれません。<br/>
    > <code>コミット(git commit)</code> : 英語的には引き渡すって意味。その意味の通り、ステージングエリアに登録された変更をGitのデータベースへ引き渡すコマンド<br/>
 
-</details>
-
 <details>
    <summary><code>git add</code> 作業ディレクトリで行った変更をステージングエリアに登録する</summary>
 
-   * 例1 : <code>git add .</code>
+   ## <code>git add</code> 
+   #### 例
+   * <code>git add .</code>
       * 全ての変更をステージに登録する
-   * 例2 : <code>git add text.txt</code>
+
+   * <code>git add text.txt</code>
       * text.txtの変更をステージに登録加する
+
+   ---
 
 </details>
 
 <details>
    <summary><code>git commit</code> ステージングエリアに登録された変更をGitのデータベースへ引き渡す</summary>
 
+   ## <code>git add</code> 
    > <code>-m</code>オプションつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
    > <code>-a</code>オプションを付けるとリポジトリに登録されているファイルのステージングを自動でやってくれる。新規のファイルはリポジトリに登録されていないのでgit addをしないといけない。<br/>
 
-   * 例 : <code>git commit -a -m "abcdeを変更"</code>
+   #### 例
+   * <code>git commit -a -m "abcdeを変更"</code>
       * 前回コミットしたときと比べて変わったところが記録される。
+
+   ---
 
 </details>
