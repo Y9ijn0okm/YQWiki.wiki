@@ -4,11 +4,6 @@
 * Gitのコマンドについて詳しく知りたい場合は[こっち](https://github.com/Y9ijn0okm/YQWiki/wiki/%E3%80%90Git%E3%80%91%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E4%B8%80%E8%A6%A7%E3%81%A8%E8%AA%AC%E6%98%8E)を見てください
 * [コマンド一覧と説明](https://github.com/Y9ijn0okm/YQWiki/wiki/%E3%80%90Git%E3%80%91%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E4%B8%80%E8%A6%A7%E3%81%A8%E8%AA%AC%E6%98%8E)の上にある[単語の意味]を記憶しておいた方が理解がしやすいと思います
 
-<details>
-<summary>これクリックできます</summary>
-もう一度クリックすると非表示になります
-</details>
-
 ## Gitのダウンロード
 
 <details>
@@ -270,20 +265,72 @@ CLIに慣れてる人は【2】から始められます
 
 #### やり方
 1. <code>git remote add </code>でローカルリポジトリが使用するリモートリポジトリの枠へリモートリポジトリを追加する
-   <code>origin</code>のところは好きなようにして大丈夫ですけどメジャーなのはoriginです。
-   URLはさっき作ったリモートリポジトリのものにしてください。
+   > <code>origin</code>のところは好きなようにして大丈夫ですけどメジャーなのはoriginです。
+   > URLはさっき作ったリモートリポジトリのものにしてください。
 2. <code>git push -u origin master</code>でローカルリポジトリをリモートリポジトリに転送する
    <details>
-      <summary>GitとGithubの連携がされていないとGit Credential Managerが出てきて連携をさせられます</summary>
+   > <summary>GitとGithubの連携がされていないとGit Credential Managerが出てきて連携をさせられます</summary>
 
-      頑張ってこの画面にしよう<br>
-      ![image](https://github.com/user-attachments/assets/c79c5f28-4d50-4f1c-bdd5-bf1fd3008a50)
+   > 頑張ってこの画面にしよう<br>
+   > ![image](https://github.com/user-attachments/assets/c79c5f28-4d50-4f1c-bdd5-bf1fd3008a50)
    </details>
    
 <br>
 
 ## 3. Githubを確認する
 確認できたら【チュートリアルその1】は終わりです
+
+</td></table>
+
+</details>
+
+
+
+
+
+<details>
+   <summary>【番外編】リポジトリを公開/非公開にする、削除する</summary>
+
+<table><td>
+
+<br>
+
+## 1. リモートリポジトリを公開/非公開にする
+#### やり方
+1. 
+   消したいリモートリポジトリのページ上部にある<code>Settings</code>を選択
+   > ![image](https://github.com/user-attachments/assets/e10ab5ed-7353-472c-b0ea-7948514527af)
+   > ![image](https://github.com/user-attachments/assets/59fde8de-db9d-49b4-89a3-947a45df2b32)
+
+2. 
+   左側のメニューの<code>General</code>を選択して、そのページの一番下側にある<code>Change visibility</code>を選択
+   > ![image](https://github.com/user-attachments/assets/4e296b5c-0f0f-4458-8d53-7d94a1db62f0)
+
+3. 
+   説明を読んでボタンをポチポチしていくと<code>Make this repository private</code>が出てくるのでそれを押したら可視性が変わる。
+   > 最後に本人確認が行われることがあります。
+
+<br>
+
+## 2. リモートリポジトリを削除する
+#### やり方
+1. <code>1. リモートリポジトリを公開/非公開にする</code>で訪れた<code>Danger Zone</code>に<code>Delete this repository</code>があるのでそれを選択
+   > ![image](https://github.com/user-attachments/assets/888f43ab-f662-4bfe-acc7-01e4a08f3aa0)
+
+3. 
+   <code>I want to delete this repository</code> → <code>I have read and understand there effects</code>を押して、最後に自分のユーザー名/リポジトリ名を記入して<code>Delete this repository</code>を押したら削除できる。
+   > ![image](https://github.com/user-attachments/assets/567c6e5e-49cd-4f06-9f7f-4b80194ac1d8)
+   > 最後に本人確認が行われることがあります。
+
+<br>
+
+## 3. ローカルリポジトリを削除する
+#### やり方
+1.
+   .gitディレクトリを削除すればGit関連のものが全て削除できます
+
+
+<br>
 
 </td></table>
 
