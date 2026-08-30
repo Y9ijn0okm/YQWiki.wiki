@@ -6,6 +6,7 @@
 
 <!-- -------------------------------------------------------------------------------------------------------------------------- -->
 
+
 ## Gitのダウンロード
 
 <details>
@@ -29,6 +30,7 @@
 <!-- -------------------------------------------------------------------------------------------------------------------------- -->
 <!-- -------------------------------------------------------------------------------------------------------------------------- -->
 
+<br>
 
 ## 【チュートリアルその1】リポジトリを作成してそれをGithubにコピーする
    <table><td>
@@ -297,9 +299,7 @@ GitのデータベースはGitディレクトリのことだと思ってくだ�
 
 <table><td>
 
-<br>
-
-## 1. リモートリポジトリを公開/非公開にする
+## 1. リモートリポジトリを削除する
 <details>
    <summary>やり方</summary>
 
@@ -311,22 +311,7 @@ GitのデータベースはGitディレクトリのことだと思ってくだ�
    > ![image](https://github.com/user-attachments/assets/59fde8de-db9d-49b4-89a3-947a45df2b32)
 
 2. 
-   左側のメニューの<code>General</code>を選択して、そのページの一番下側にある<code>Change visibility</code>を選択
-   > ![image](https://github.com/user-attachments/assets/4e296b5c-0f0f-4458-8d53-7d94a1db62f0)
-
-3. 
-   説明を読んでボタンをポチポチしていくと<code>Make this repository private</code>が出てくるのでそれを押したら可視性が変わる。
-   > 最後に本人確認が行われることがあります。
-
-</details>
-
-<br>
-
-## 2. リモートリポジトリを削除する
-<details>
-   <summary>やり方</summary>
-
-1. <code>1. リモートリポジトリを公開/非公開にする</code>で訪れた<code>Danger Zone</code>に<code>Delete this repository</code>があるのでそれを選択
+   左側のメニューの<code>General</code>を選択して、そのページの一番下側にある<code>Danger Zone</code>の<code>Delete this repository</code>を選択
    > ![image](https://github.com/user-attachments/assets/888f43ab-f662-4bfe-acc7-01e4a08f3aa0)
 
 3. 
@@ -335,6 +320,22 @@ GitのデータベースはGitディレクトリのことだと思ってくだ�
    > 最後に本人確認が行われることがあります。
 
 </details>
+
+<br>
+
+## 2. リモートリポジトリを公開/非公開にする
+<details>
+   <summary>やり方</summary>
+
+1. <code>1. リモートリポジトリを削除する</code>で訪れた<code>Danger Zone</code>に<code>Change visibility</code>があるのでそれを選択
+   > ![image](https://github.com/user-attachments/assets/4e296b5c-0f0f-4458-8d53-7d94a1db62f0)
+
+2. 
+   説明を読んでボタンをポチポチしていくと<code>Make this repository private</code>が出てくるのでそれを押したら可視性が変わる。
+   > 最後に本人確認が行われることがあります。
+
+</details>
+
 
 <br>
 
