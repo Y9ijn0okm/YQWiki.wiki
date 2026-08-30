@@ -75,12 +75,12 @@
       * この場合ローカルリポジトリのmainブランチのコミットがリモートリポジトリであるoriginのmainブランチに送信される。
       * origin mainがorigin fooならローカルとリモートどっちもfooブランチが使われる。
       * 送信先のリポジトリへの編集権限がないと<code>fatal: unable to access 'https&#58;//github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
+      * originの部分はURLでもいい。
 
    * <code>git push origin</code>
-      * この場合は今居るブランチを使ってそれに対応するoriginのブランチが更新される。
    * <code>git push</code>
-      * 上流ブランチの設定がされている場合はそのブランチになる。
-      * originの部分はURLでもいい。
+      * 今居るブランチを使ってそれに対応するoriginのブランチが更新される。
+      * 上流ブランチの設定がされている場合はそのブランチが使われる。
 
    * <code>git push --mirror https&#58;//github.com/uuu/rrr.git</code>
       * <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
