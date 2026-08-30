@@ -21,6 +21,33 @@
 <br><br>
 ## よく使うコマンド一覧と説明
 <!-- == Githubに情報等を送信する == ==  Githubから情報とかをダウンロードする == <br><br> -->
+
+### Gitの設定
+<details>
+   <summary><code>git config</code> Gitの設定を変更する</summary>
+
+   ## <code>git config--global</code> グローバル設定を変更する
+   #### 例
+   * <code>git config --global user.name "user"</code>
+      * ユーザー名をuserに変更する
+      * userのところは好きに変えていい
+
+   * <code>git config --global user.email "user@example.com"</code>
+      * 自分のメールをuser@example.comとする
+      * user@example.comとのところは好きに変えていい
+
+   * <code>git config --global core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
+      * ssh接続のときのコマンドを変える
+      * これはssh鍵をid_ed25519_githubというものに変えたいときに使うやつ
+
+   ---
+
+</details>
+
+<!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
+
+<br><br>
+
 ### Github関連
    > <code>origin</code> : リモートリポジトリのニックネーム。詳しくは[git remote add]のところを見てください。<br/>
 
@@ -32,8 +59,10 @@
    * <code>git clone https&#58;//github.com/uuu/rrr</code>
       * uuuさんのrrrリポジトリがこのコマンドを実行した場所に複製される。
 
+   ## <code>git clone --bare</code>
+   > <code>--bare</code> : gitディレクトリだけを複製する
+   #### 例
    * <code>git clone --bare https&#58;//github.com/uuu/rrr</code>
-      * <code>--bare</code> : ワークツリーのないリポジトリ、gitディレクトリだけを複製する。
       * 通常の作業には使えないのでただgitファイルが欲しいときに使う。
 
    ---
@@ -82,15 +111,17 @@
       * 今居るブランチを使ってそれに対応するoriginのブランチが更新される。
       * 上流ブランチの設定がされている場合はそのブランチが使われる。
 
-   * <code>git push --mirror https&#58;//github.com/uuu/rrr.git</code>
-      * <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
-      * ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
-
    * <code>git push origin --all</code>
-      * <code>--all</code> : 全ブランチを対象にする。
+      * <code>--all</code> : 全ブランチを対象にする
 
    * <code>git push -u origin main</code>
-      * <code>-u</code> : upstreamを設定するする
+      * <code>-u</code> : upstreamを設定する
+
+   ## <code>git push --mirror</code>
+   > <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
+   #### 例
+   * <code>git push --mirror https&#58;//github.com/uuu/rrr.git</code>
+      * ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
 
    ---
 
