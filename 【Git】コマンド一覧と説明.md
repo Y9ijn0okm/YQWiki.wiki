@@ -24,31 +24,30 @@
 
 ### Gitの設定
 <details>
-   <summary><code>git config</code> Gitの設定を変更する</summary>
+   <summary><code>config</code> Gitの設定を変更する</summary>
+
+   ## <code>git config</code> <code>git config --local</code> ローカル設定を変更する
+   * ローカル設定は個別のリポジトリで使われるもの。グローバル設定より優先される。
+   * Gitディレクトリに設定が保存される。
+   #### 例
+   * <code>git config user.name "user"</code>
+      * ユーザー名をuserに変更する
+      * userのところは好きに変えていい
+
+   * <code>git config user.email "user@example.com"</code>
+      * 自分のメールをuser@example.comとする
+      * user@example.comとのところは好きに変えていい
+
+   * <code>git config core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
+      * ssh接続のときのコマンドを変える
+      * これはssh鍵をid_ed25519_githubというものに変えたいときに使うやつ
 
    ## <code>git config --global</code> グローバル設定を変更する
    * グローバル設定は全部のリポジトリで使われるもの
    #### 例
    * <code>git config --global user.name "user"</code>
-      * ユーザー名をuserに変更する
-      * userのところは好きに変えていい
-
-   * <code>git config --global user.email "user@example.com"</code>
-      * 自分のメールをuser@example.comとする
-      * user@example.comとのところは好きに変えていい
-
-   * <code>git config --global core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
-      * ssh接続のときのコマンドを変える
-      * これはssh鍵をid_ed25519_githubというものに変えたいときに使うやつ
-
-   ## <code>git config --local</code> ローカル設定を変更する
-   * ローカル設定は個別のリポジトリで使われるもの。グローバル設定より優先される。
-   * Gitディレクトリに設定が保存される。
-   #### 例
-   * <code>git config --global user.name "user"</code>
    * <code>git config --global user.email "user@example.com"</code>
    * <code>git config --global core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
-
 
    ---
 
@@ -62,7 +61,7 @@
    > <code>origin</code> : リモートリポジトリのニックネーム。詳しくは[git remote add]のところを見てください。<br/>
 
 <details>
-   <summary><code>git clone</code> リモートリポジトリをローカルに複製する</summary>
+   <summary><code>clone</code> リモートリポジトリをローカルに複製する</summary>
 
    ## <code>git clone</code>
    #### 例
@@ -80,7 +79,7 @@
 </details>
 
 <details>
-   <summary><code>git remote add</code> リモートリポジトリを追加する</summary>
+   <summary><code>remote add</code> リモートリポジトリを登録する</summary>
 
    ## <code>git remote add </code>
    #### 例
@@ -95,7 +94,7 @@
 </details>
 
 <details>
-   <summary><code>git remote set-url</code> 登録されているリモートリポジトリのURLを編集する</summary>
+   <summary><code>remote set-url</code> 登録されているリモートリポジトリのURLを編集する</summary>
 
    ## <code>git remote set-url</code>
    #### 例
@@ -106,7 +105,7 @@
 </details>
 
 <details>
-   <summary><code>git push</code> ローカルリポジトリのブランチにあるコミットを対応するリモートリポジトリのブランチへ送信する</summary>
+   <summary><code>push</code> ローカルリポジトリのブランチにあるコミットを対応するリモートリポジトリのブランチへ送信する</summary>
 
    ## <code>git push</code>
    #### 例
@@ -144,7 +143,7 @@
 ### ローカルリポジトリ関連
 
 <details>
-   <summary><code>git init</code> gitディレクトリを作成する</summary>
+   <summary><code>init</code> gitディレクトリを作成する</summary>
 
    ## <code>git init</code>
    #### 例
@@ -166,7 +165,7 @@
    > ┗ 何に使うの? : git push や git pull を短く書きたいときとかに使う。
 
 <details>
-   <summary><code>git branch</code> ブランチの作成\名称変更</summary>
+   <summary><code>branch</code> ブランチの作成\名称変更</summary>
 
    ## <code>git branch</code>
    #### 例
@@ -184,7 +183,7 @@
 </details>
 
 <details>
-   <summary><code>git switch</code> ブランチの移動</summary>
+   <summary><code>switch</code> ブランチの移動</summary>
 
    ## <code>git switch</code>
    #### 例
@@ -200,7 +199,7 @@
 </details>
 
 <details>
-   <summary><code>git merge</code> ブランチの結合</summary>
+   <summary><code>merge</code> ブランチの結合</summary>
 
    ## <code>git merge</code>
    #### 例
@@ -212,7 +211,7 @@
 </details>
 
 <details>
-   <summary><code>git fetch</code> リモート追跡ブランチの更新</summary>
+   <summary><code>fetch</code> リモート追跡ブランチの更新</summary>
 
    ## <code>git fetch</code>
    #### 例
@@ -225,7 +224,7 @@
 </details>
 
 <details>
-   <summary><code>git pull</code> リモートリ追跡ブランチを最新の状態してそれを今のブランチに統合する</summary>
+   <summary><code>pull</code> リモートリ追跡ブランチを最新の状態してそれを今のブランチに統合する</summary>
 
    ## <code>git pull</code>
    > fetchとmergeの組み合わせたのがpull。基本はmergeだが設定によってはrebaseになる場合がある。
@@ -248,7 +247,7 @@
    > <code>コミット(git commit)</code> : 英語的には引き渡すって意味。その意味の通り、ステージングエリアに登録された変更をGitのデータベースへ引き渡すコマンド<br/>
 
 <details>
-   <summary><code>git add</code> 作業ディレクトリで行った変更をステージングエリアに登録する</summary>
+   <summary><code>add</code> 作業ディレクトリで行った変更をステージングエリアに登録する</summary>
 
    ## <code>git add</code> 
    #### 例
@@ -263,7 +262,7 @@
 </details>
 
 <details>
-   <summary><code>git commit</code> ステージングエリアに登録された変更をGitのデータベースへ引き渡す</summary>
+   <summary><code>commit</code> ステージングエリアに登録された変更をGitのデータベースへ引き渡す</summary>
 
    ## <code>git add</code> 
    > <code>-m</code>オプションつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
