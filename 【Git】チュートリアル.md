@@ -244,11 +244,17 @@ GitのデータベースはGitディレクトリのことだと思ってくだ�
 <table><td>
 
 ## 1. リモートリポジトリを作成する
-![image](https://github.com/user-attachments/assets/d0118c77-d318-44a9-adac-a1bd1d9804af)
+- 
+   <details>
+   <summary>どれのこと？</summary>
+
+   > これのこと<br>
+   > ![image](https://github.com/user-attachments/assets/d0118c77-d318-44a9-adac-a1bd1d9804af)
+   </details>
 
 #### やり方
 1. [[https://github.com/]]にログインする
-2. 右上の+ボタンから<code>New repository</code>を選択、または[[https://github.com/new]]にアクセス
+2. 右上の+ボタンから<code>New repository</code>を選択、または[[https://github.com/new]]に移動
 3. 
    <details>
       <summary>リポジトリの設定を好きなようにしたらリポジトリを作成する</summary>
