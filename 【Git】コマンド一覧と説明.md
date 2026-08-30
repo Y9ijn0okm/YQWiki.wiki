@@ -26,7 +26,8 @@
 <details>
    <summary><code>git config</code> Gitの設定を変更する</summary>
 
-   ## <code>git config--global</code> グローバル設定を変更する
+   ## <code>git config --global</code> グローバル設定を変更する
+   * グローバル設定は全部のリポジトリで使われるもの
    #### 例
    * <code>git config --global user.name "user"</code>
       * ユーザー名をuserに変更する
@@ -39,6 +40,15 @@
    * <code>git config --global core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
       * ssh接続のときのコマンドを変える
       * これはssh鍵をid_ed25519_githubというものに変えたいときに使うやつ
+
+   ## <code>git config --local</code> ローカル設定を変更する
+   * ローカル設定は個別のリポジトリで使われるもの。グローバル設定より優先される。
+   * Gitディレクトリに設定が保存される。
+   #### 例
+   * <code>git config --global user.name "user"</code>
+   * <code>git config --global user.email "user@example.com"</code>
+   * <code>git config --global core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
+
 
    ---
 
