@@ -22,17 +22,17 @@
 ## よく使うコマンド一覧と説明
 <!-- == Githubに情報等を送信する == ==  Githubから情報とかをダウンロードする == <br><br> -->
 ### Github関連
-   > <code>origin</code> : リモートリポジトリのニックネーム。詳しくは[リモートリポジトリを登録する]を見てください。<br/>
+   > <code>origin</code> : リモートリポジトリのニックネーム。詳しくは[git remote add]のところを見てください。<br/>
 
 <details>
    <summary><code>git clone</code> リモートリポジトリをローカルに複製する</summary>
 
    ## <code>git clone</code>
    #### 例
-   * <code>git clone https://github.com/uuu/rrr</code>
+   * <code>git clone https&#58;//github.com/uuu/rrr</code>
       * uuuさんのrrrリポジトリがこのコマンドを実行した場所に複製される。
 
-   * <code>git clone --bare https://github.com/uuu/rrr</code>
+   * <code>git clone --bare https&#58;//github.com/uuu/rrr</code>
       * <code>--bare</code> : ワークツリーのないリポジトリ、gitディレクトリだけを複製する。
       * 通常の作業には使えないのでただgitファイルが欲しいときに使う。
 
@@ -41,16 +41,27 @@
 </details>
 
 <details>
-   <summary><code>git remote add</code> リモートリポジトリを登録する</summary>
+   <summary><code>git remote add</code> リモートリポジトリを追加する</summary>
 
    ## <code>git remote add </code>
    #### 例
-   * <code>git remote add origin https://github.com/uuu/rrr</code>
-      * 分かりやすいようにざっくり言うと<nowiki>https://github.com/uuu/rrr</nowiki>がoriginに代入される。(origin = <nowiki>https://github.com/uuu/rrr</nowiki> になる)
-      * 厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリの枠にoriginという名前で<nowiki>https://github.com/uuu/rrr</nowiki>を登録している、といった感じなのでURLの代わりとして使えないことがある。
-         * 例えばclone originはリモートに関する設定を参照する仕組みがないのでできない。
+   * <code>git remote add origin https&#58;//github.com/uuu/rrr</code>
+      * 分かりやすいようにざっくり言うと<nowiki>https&#58;//github.com/uuu/rrr</nowiki>がoriginに代入される。(origin = <nowiki>https&#58;//github.com/uuu/rrr</nowiki> になる)
+      * 厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリの枠にoriginという名前で<nowiki>https&#58;//github.com/uuu/rrr</nowiki>を登録している、といった感じなのでURLの代わりとして使えないことがある。
+         * 例えば<code>clone</code>はリモートに関する設定を参照する仕組みがないのでoriginが使えない。
       * 名前を変えれば複数登録できる。originという名前は使わなくてもいい。origin1だったりmainoriginだったり好きな名前にするといい。
 
+   ---
+
+</details>
+
+<details>
+   <summary><code>git remote set-url</code> 登録されているリモートリポジトリのURLを編集する</summary>
+
+   ## <code>git remote set-url</code>
+   #### 例
+   * <code>git remote set-url origin https&#58;//github.com/uuu/aaa</code>
+      * originのURLをhttps&#58;//github.com/uuu/aaaに変更する
    ---
 
 </details>
@@ -63,7 +74,7 @@
    * <code>git push origin main</code>
       * この場合ローカルリポジトリのmainブランチのコミットがリモートリポジトリであるoriginのmainブランチに送信される。
       * origin mainがorigin fooならローカルとリモートどっちもfooブランチが使われる。
-      * 送信先のリポジトリへの編集権限がないと<code>fatal: unable to access 'https://github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
+      * 送信先のリポジトリへの編集権限がないと<code>fatal: unable to access 'https&#58;//github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
 
    * <code>git push origin</code>
       * この場合は今居るブランチを使ってそれに対応するoriginのブランチが更新される。
@@ -71,7 +82,7 @@
       * 上流ブランチの設定がされている場合はそのブランチになる。
       * originの部分はURLでもいい。
 
-   * <code>git push --mirror https://github.com/uuu/rrr.git</code>
+   * <code>git push --mirror https&#58;//github.com/uuu/rrr.git</code>
       * <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
       * ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
 
