@@ -26,9 +26,8 @@
 <details>
    <summary><code>config</code> Gitの設定を変更する</summary>
 
-   ## <code>git config</code> <code>git config --local</code> ローカル設定を変更する
-   * ローカル設定は個別のリポジトリで使われるもの。グローバル設定より優先される。
-   * Gitディレクトリに設定が保存される。
+   ## <code>git config</code>
+   * ローカル設定を変更する。ローカル設定は個別のリポジトリで使われるもの。Gitディレクトリがないと使えない。
    #### 例
    * <code>git config user.name "user"</code>
       * ユーザー名をuserに変更する
@@ -40,14 +39,15 @@
 
    * <code>git config core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
       * ssh接続のときのコマンドを変える
-      * これはssh鍵をid_ed25519_githubというものに変えたいときに使うやつ
+      * これはid_ed25519_githubという名前のssh鍵を使用したいときに使うやつ
 
-   ## <code>git config --global</code> グローバル設定を変更する
-   * グローバル設定は全部のリポジトリで使われるもの
-   #### 例
+   * <code>git config --local user.name "user"</code>
+      * <code>--local</code>ローカル設定を変更する
+      * オプションがあるときとないときで動作は変わらない
+
    * <code>git config --global user.name "user"</code>
-   * <code>git config --global user.email "user@example.com"</code>
-   * <code>git config --global core.sshCommand "ssh -i ~/.ssh/id_ed25519_github"</code>
+      * <code>--global </code>グローバル設定を変更する
+      * グローバル設定はローカル設定がないときに使われるもの
 
    ---
 
@@ -68,10 +68,8 @@
    * <code>git clone https&#58;//github.com/uuu/rrr</code>
       * uuuさんのrrrリポジトリがこのコマンドを実行した場所に複製される。
 
-   ## <code>git clone --bare</code>
-   > <code>--bare</code> : gitディレクトリだけを複製する
-   #### 例
    * <code>git clone --bare https&#58;//github.com/uuu/rrr</code>
+      * <code>--bare</code> : gitディレクトリだけを複製する
       * 通常の作業には使えないのでただgitファイルが欲しいときに使う。
 
    ---
@@ -87,7 +85,7 @@
       * 分かりやすいようにざっくり言うと<nowiki>https&#58;//github.com/uuu/rrr</nowiki>がoriginに代入される。(origin = <nowiki>https&#58;//github.com/uuu/rrr</nowiki> になる)
       * 厳密に言うと代入ではない。ローカルリポジトリが使うリモートリポジトリの枠にoriginという名前で<nowiki>https&#58;//github.com/uuu/rrr</nowiki>を登録している、といった感じなのでURLの代わりとして使えないことがある。
          * 例えば<code>clone</code>はリモートに関する設定を参照する仕組みがないのでoriginが使えない。
-      * 名前を変えれば複数登録できる。originという名前は使わなくてもいい。origin1だったりmainoriginだったり好きな名前にするといい。
+      * 名前を変えれば複数登録できる。originという名前は使わなくてもいい。Yoriginだったりorangeだったり好きな名前にするといい。
 
    ---
 
@@ -115,21 +113,20 @@
       * 送信先のリポジトリへの編集権限がないと<code>fatal: unable to access 'https&#58;//github.com/uuu/rrr/': The requested URL returned error: 403</code>みたいなエラーが出てできない。
       * originの部分はURLでもいい。
 
-   * <code>git push origin</code>
-   * <code>git push</code>
-      * 今居るブランチを使ってそれに対応するoriginのブランチが更新される。
-      * 上流ブランチの設定がされている場合はそのブランチが使われる。
+<!--   * <code>git push origin</code> -->
+<!--      * 今居るブランチを使ってそれに対応するoriginのブランチが更新される。 -->
+<!--   * <code>git push</code> -->
+<!--      * 上流ブランチとそれに対応するローカル -->
 
    * <code>git push origin --all</code>
       * <code>--all</code> : 全ブランチを対象にする
 
    * <code>git push -u origin main</code>
-      * <code>-u</code> : upstreamを設定する
+      * <code>-u</code> : 上流ブランチ(upstream)を設定する
+      * この場合はoriginのmainが上流ブランチとなる
 
-   ## <code>git push --mirror</code>
-   > <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
-   #### 例
    * <code>git push --mirror https&#58;//github.com/uuu/rrr.git</code>
+      * <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
       * ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
 
    ---
@@ -161,8 +158,8 @@
 ### ブランチ関連
    > <code>ブランチ</code> : 作業の歴史からなる世界線みたいなもの。基本は1つだけど枝分かれすることがある。<br/>
    > ┗ 何に使うの? : リリース時に実装されるか分からない試験的な作業をするときとかメインのバージョンを崩したくないときに使う。<br/>
-   > <code>上流ブランチ</code> : 別名アップストリーム(Upstream)。自分のローカルリポジトリと最新の状態を同期するための基準となるリモートブランチのこと。
-   > ┗ 何に使うの? : git push や git pull を短く書きたいときとかに使う。
+   > <code>上流ブランチ</code> : 別名アップストリーム(Upstream)。自分のローカルリポジトリと最新の状態を同期するための基準となるリモートブランチのこと。<br/>
+   > ┗ 何に使うの? : git push や git pull を短く書きたいときとかに使う。<br/>
 
 <details>
    <summary><code>branch</code> ブランチの作成\名称変更</summary>
