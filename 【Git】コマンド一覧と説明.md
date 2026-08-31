@@ -241,7 +241,7 @@
 
 ### コミット関連
    > <code>ステージング(git add)</code> : 作業ディレクトリで行った変更をステージングエリアに登録するコマンド。<br/>
-   > <code>ステージングエリア</code> : 別名ステージ。次のコミットに含める変更を一時的に保存するエリア。Gitはステージングエリアにあるファイルしかコミットしてくれません。<br/>
+   > <code>ステージングエリア</code> : 次のコミットに含める変更を一時的に保存するエリア。Gitはステージングエリアにあるファイルしかコミットしてくれません。<br/>
    > <code>コミット(git commit)</code> : 英語的には引き渡すって意味。その意味の通り、ステージングエリアに登録された変更をGitのデータベースへ引き渡すコマンド<br/>
 
 <details>
@@ -254,6 +254,22 @@
 
    * <code>git add text.txt</code>
       * text.txtの変更をステージに登録加する
+
+   ---
+
+</details>
+
+<details>
+   <summary><code>restore --staged</code> git addを取り消す</summary>
+
+   ## <code>git restore --staged</code> 
+   #### 例
+   * <code>git restore --staged</code> 
+      * 全てのaddを取り消す
+
+   * <code>git restore --staged text.txt</code> 
+      * text.txtのaddを取り消す
+      * <code> git reset HEAD text.txt</code> でも同じことができる
 
    ---
 
