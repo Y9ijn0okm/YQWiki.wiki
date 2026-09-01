@@ -260,6 +260,27 @@
 </details>
 
 <details>
+   <summary><code>commit</code> ステージングエリアに登録された変更をGitのデータベースへ引き渡す</summary>
+
+   ## <code>git add</code> 
+   > <code>-m</code>オプションつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
+   > <code>-a</code>オプションを付けるとリポジトリに登録されているファイルのステージングを自動でやってくれる。新規のファイルはリポジトリに登録されていないのでgit addをしないといけない。<br/>
+
+   #### 例
+   * <code>git commit -a -m "abcdeを変更"</code>
+      * 前回コミットしたときと比べて変わったところが記録される。
+
+   ---
+
+</details>
+
+<!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
+
+<br><br>
+
+### 取り消し、復元関連
+
+<details>
    <summary><code>restore --staged</code> git addを取り消す</summary>
 
    ## <code>git restore --staged</code> 
@@ -276,15 +297,14 @@
 </details>
 
 <details>
-   <summary><code>commit</code> ステージングエリアに登録された変更をGitのデータベースへ引き渡す</summary>
+   <summary><code>restore --source</code> コミットをした時のファイルの状態を復元する</summary>
 
-   ## <code>git add</code> 
-   > <code>-m</code>オプションつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
-   > <code>-a</code>オプションを付けるとリポジトリに登録されているファイルのステージングを自動でやってくれる。新規のファイルはリポジトリに登録されていないのでgit addをしないといけない。<br/>
-
+   ## <code>git restore --source</code> 
    #### 例
-   * <code>git commit -a -m "abcdeを変更"</code>
-      * 前回コミットしたときと比べて変わったところが記録される。
+
+   * <code>git restore --source c9f4fa0 text.txt</code> 
+      * c9f4fa0のコミットのときのtext.txtに戻す
+      * c9f4fa0はコミットハッシュ(コミットの識別番号)です。
 
    ---
 
