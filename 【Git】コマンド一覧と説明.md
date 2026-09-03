@@ -231,6 +231,12 @@
    * <code>git pull origin aaa</code>
       * aaaという名前のリモート追跡ブランチを更新してそれを現在のブランチに結合
 
+   * <code>git pull origin aaa --allow-unrelated-histories</code>
+      * <code>--allow-unrelated-histories</code> : ブランチが共通のコミットを持たない場合に発生する警告を無視する
+      * aaaという名前のリモート追跡ブランチを更新してそれを強制的に現在のブランチへ結合
+      * 現在滞在してるブランチと共通のコミットを持たないブランチをpullをするとき<code>fatal: refusing to merge unrelated histories</code>という警告が出る。
+         * これは関係ないリポジトリのブランチをmargeしてしまうとコードベースの破壊されるため。ちなみにfatalは致命的な結果をもたらすという意味。
+
    ---
 
 </details>
