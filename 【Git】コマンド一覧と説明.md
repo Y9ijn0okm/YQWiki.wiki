@@ -1,6 +1,8 @@
 * コマンドライン(コンソール or シェル or ターミナル)だけで全ての操作ができます
 * VSCodeならCtrl+@でターミナル開くのでそこでやるといいかも
 * <code>git --version</code>でバージョン出てこなかったらgitがインストールされてないのでインストールしてください
+* ファイル編集するときは大体vimエディタが使われるので使い方を知りたいならこれ → [vim基本操作](https://qiita.com/iyoshi/items/af3e789a86796bc151ff)
+* リポジトリって言うとソースコードも含んでて何のことかよくわからないのでGitのデータベースという言い方をしているところがある
 
 <!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
 
@@ -57,7 +59,7 @@
 
 <br><br>
 
-### Github関連
+### リモートリポジトリ、Github関連
    > <code>origin</code> : リモートリポジトリのニックネーム。詳しくは[git remote add]のところを見てください。<br/>
 
 <details>
@@ -92,12 +94,51 @@
 </details>
 
 <details>
+   <summary><code>remote</code> 登録されているリモートリポジトリを確認する</summary>
+
+   ## <code>git remote</code>
+   #### 例
+   * <code>git remote</code>
+      * 全てのリモート名を表示する
+
+   * <code>git remote -v</code>
+   * <code>git remote --verbose</code>
+      * 全てのリモート名とそのURLを表示する
+
+   ---
+
+</details>
+
+<details>
    <summary><code>remote set-url</code> 登録されているリモートリポジトリのURLを編集する</summary>
 
    ## <code>git remote set-url</code>
    #### 例
    * <code>git remote set-url origin https&#58;//github.com/uuu/aaa</code>
       * originのURLをhttps&#58;//github.com/uuu/aaaに変更する
+   ---
+
+</details>
+
+<details>
+   <summary><code>remote rename</code> 登録されているリモートリポジトリの名前を編集する</summary>
+
+   ## <code>git remote rename</code>
+   #### 例
+   * <code>git remote rename origin orange</code>
+      * originをorangeに変更する
+   ---
+
+</details>
+
+<details>
+   <summary><code>remote remove</code> 登録されているリモートリポジトリを削除する</summary>
+
+   ## <code>git remote remove</code>
+   #### 例
+   * <code>git remote remove origin</code>
+      * originを削除する
+
    ---
 
 </details>
@@ -270,11 +311,14 @@
 
    ## <code>git add</code> 
    > <code>-m</code>オプションつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
-   > <code>-a</code>オプションを付けるとリポジトリに登録されているファイルのステージングを自動でやってくれる。新規のファイルはリポジトリに登録されていないのでgit addをしないといけない。<br/>
+   > <code>-a</code>オプションを付けるとリポジトリに登録されているファイルのステージングを自動でやってくれる。新規のファイルはリポジトリに登録されていないのでgit addをしないとコミットできない。<br/>
 
    #### 例
+   * <code>git commit -m "abcdeを変更"</code>
+      * ステージングエリアに登録された変更をGitに渡す。コメントは"abcdeを変更"になる。
+
    * <code>git commit -a -m "abcdeを変更"</code>
-      * 前回コミットしたときと比べて変わったところが記録される。
+      * 既に登録されたファイルのステージングをしてからコミットをする
 
    ---
 
