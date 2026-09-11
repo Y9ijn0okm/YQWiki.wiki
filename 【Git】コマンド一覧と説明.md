@@ -361,4 +361,5 @@
 
 ---
 
-![image](https://github.com/user-attachments/assets/e2f5179d-b04d-4d80-bee0-47ed2cd6924e)
+![image](https://github.com/user-attachments/assets/6d263afe-527a-49be-90c6-00aa27d7b6b9)
+> <code>HEAD</code> : 作業中のブランチを記憶しているファイル
