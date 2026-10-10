@@ -165,9 +165,9 @@
       * <code>-u</code> : 上流ブランチ(upstream)を設定する
       * この場合はoriginのmainが上流ブランチとなる
 
-   * <code>git push --mirror https&#58;//github.com/uuu/rrr.git</code>
-      * <code>--mirror</code> : リモートリポジトリをローカルリポジトリに置き換える。
-      * ローカルリポジトリ側に合わせた同期がされるのでリモートリポジトリにあってローカルリポジトリにはないブランチがあったりするとそれは消える。
+   * <code>git push -f origin main</code>
+      * <code>-f</code> <code>--force </code> : リモートリポジトリのブランチを上書きする。
+      * リモートリポジトリのブランチがローカルのブランチと全く同じ状態になる。
 
    ---
 
@@ -215,6 +215,10 @@
       * <code>-M</code> : 現在のブランチの名前が指定した名前へ強制的に変更される。
       * aaaという名前のブランチに居る状態でやった場合aaaがbbbに変更される。
       * 同名のブランチがあったらそれが上書きされるので注意。
+
+   * <code>git branch -b bbb</code>
+      * <code>-b</code> : 指定のブランチを削除する。
+      * この場合bbbブランチが削除される。
 
    ---
 
