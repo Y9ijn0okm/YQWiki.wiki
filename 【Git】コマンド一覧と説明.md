@@ -379,6 +379,8 @@
 
 ---
 
+<br><br>
+
 ## Github外
 ### SSH関連
 <details>
@@ -400,5 +402,8 @@
 
 ---
 
-![image](https://github.com/user-attachments/assets/6d263afe-527a-49be-90c6-00aa27d7b6b9)
+<br><br>
+
+## その他
+<!-- ![image](https://github.com/user-attachments/assets/6d263afe-527a-49be-90c6-00aa27d7b6b9) -->
 > <code>HEAD</code> : 作業中のブランチを記憶しているファイル
