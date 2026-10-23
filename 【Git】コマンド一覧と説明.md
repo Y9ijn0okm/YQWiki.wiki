@@ -29,8 +29,8 @@
 
    ## <code>git config</code>
    #### オプション
-   | --local | ローカル設定を変更する |
-   | --global | グローバル設定を変更する |
+   * <code>--local</code> ローカル設定を変更する
+   * <code>--global</code> グローバル設定を変更する
    #### 例
    * <code>git config user.name "user"</code>
       * 個別のリポジトリで使われるローカル設定が変更されるためGitディレクトリがないと使えない。
@@ -67,7 +67,7 @@
 
    ## <code>git clone</code>
    #### オプション
-   | --bare | gitディレクトリだけを複製する |
+   * <code>--bare</code> gitディレクトリだけを複製する
    #### 例
    * <code>git clone https&#58;//github.com/uuu/rrr</code>
       * uuuさんのrrrリポジトリがこのコマンドを実行した場所に複製される。
@@ -99,7 +99,7 @@
 
    ## <code>git remote</code>
    #### オプション
-   | -v --verbose | URLも表示する |
+   * <code>-v</code> <code>--verbose</code> URLも表示する
    #### 例
    * <code>git remote</code>
       * 全てのリモート名を表示する
@@ -151,9 +151,9 @@
 
    ## <code>git push</code>
    #### オプション
-   | --all | 全ブランチを対象にする |
-   | -u | 上流ブランチ(upstream)を設定する |
-   | -f --force | リモートリポジトリのブランチを上書きする |
+   * <code>--all</code> 全ブランチを対象にする
+   * <code>-u</code> 上流ブランチ(upstream)を設定する
+   * <code>-f</code> <code>--force</code> リモートリポジトリのブランチを上書きする
    #### 例
    * <code>git push origin main</code>
       * この場合ローカルリポジトリのmainブランチのコミットがリモートリポジトリであるoriginのmainブランチに送信される。
@@ -213,8 +213,8 @@
 
    ## <code>git branch</code>
    #### オプション
-   | -M | 現在のブランチの名前が指定した名前へ強制的に変更される |
-   | -b | 指定のブランチを削除する |
+   * <code>-M</code> 現在のブランチの名前が指定した名前へ強制的に変更される
+   * <code>-b</code> 指定のブランチを削除する
    #### 例
    * <code>git branch aaa</code>
       * 新しくaaaというブランチを作る
@@ -236,7 +236,7 @@
 
    ## <code>git switch</code>
    #### オプション
-   | -c | 新しくブランチを作ってからそこに移動する |
+   * <code>-c</code> 新しくブランチを作ってからそこに移動する
    #### 例
    * <code>git switch aaa</code>
       * aaaという名前のブランチがあればそこに移動する。なければ<code>fatal: invalid reference: aaa</code>(何かが間違っていて失敗した)というエラーが出る
@@ -281,7 +281,7 @@
    > fetchとmergeの組み合わせたのがpull。基本はmergeだが設定によってはrebaseになる場合がある。
 
    #### オプション
-   | --allow-unrelated-histories | ブランチが共通のコミットを持たない場合に発生する警告を無視する |
+   * <code>--allow-unrelated-histories</code> ブランチが共通のコミットを持たない場合に発生する警告を無視する
    #### 例
    * <code>git pull origin aaa</code>
       * aaaという名前のリモート追跡ブランチを更新してそれを現在のブランチに結合
@@ -325,8 +325,8 @@
 
    ## <code>git commit</code> 
    #### オプション
-   | -m | コメントを指定する |
-   | -a | リポジトリに登録されているファイルのステージングを自動で行う |
+   * <code>-m</code> コメントを指定する
+   * <code>-a</code> リポジトリに登録されているファイルのステージングを自動で行う
    > <code>-m</code>をつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
    > <code>-a</code>は新規のファイルだとステージングしてくれないのでそのときはgit addをしないといけない。<br/>
 
@@ -387,10 +387,10 @@
    <summary><code>ssh-keygen</code> 公開鍵と秘密鍵のペアを生成する (Windows)</summary>
 
    ## <code>ssh-keygen</code>
-   | -t | アルゴリズムの指定 |
-   | -b | 鍵長の指定 |
-   | -f | 出力ファイル名の指定 |
-
+   #### オプション
+   * <code>-t</code> アルゴリズムの指定
+   * <code>-b</code> 鍵長の指定
+   * <code>-f</code> 出力ファイル名の指定
    #### 例
    * <code>ssh-keygen -t rsa -b 4096 -m PEM -f sample.pem</code>
       * 4069の長さでrsa方式の鍵をPEM形式でsample.pemとして出力する
