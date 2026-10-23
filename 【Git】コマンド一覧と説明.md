@@ -215,10 +215,9 @@
 
    ## <code>git branch</code>
    #### オプション等
-   * <code>[name]</code> 指定した名前でブランチを作成する
-   * <code>-M [name]</code> 現在のブランチの名前が指定した名前へ強制的に変更される
-   * <code>-b [name]</code> 指定のブランチを削除する
-   * <code>-D [name]</code> 指定のブランチを強制的に削除する
+   * <code>-M</code> 現在のブランチの名前が指定した名前へ強制的に変更される
+   * <code>-b</code> 指定のブランチを削除する
+   * <code>-D</code> 指定のブランチを強制的に削除する
    #### 例
    * <code>git branch</code>
       * ブランチの一覧を表示する
