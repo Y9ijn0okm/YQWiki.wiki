@@ -28,6 +28,9 @@
    <summary><code>config</code> Gitの設定(config)を変更する</summary>
 
    ## <code>git config</code>
+   #### オプション
+   | --local | ローカル設定を変更する |
+   | --global | グローバル設定を変更する |
    #### 例
    * <code>git config user.name "user"</code>
       * 個別のリポジトリで使われるローカル設定が変更されるためGitディレクトリがないと使えない。
@@ -43,11 +46,9 @@
       * これはid_ed25519_githubという名前のssh鍵を使用したいときに使うやつ
 
    * <code>git config --local user.name "user"</code>
-      * <code>--local</code>ローカル設定を変更する
       * オプションがあるときとないときで動作は変わらない
 
    * <code>git config --global user.name "user"</code>
-      * <code>--global </code>グローバル設定を変更する
       * グローバル設定はローカル設定がないときに使われるもの
 
    ---
@@ -65,13 +66,14 @@
    <summary><code>clone</code> リモートリポジトリをローカルに複製する</summary>
 
    ## <code>git clone</code>
+   #### オプション
+   | --bare | gitディレクトリだけを複製する |
    #### 例
    * <code>git clone https&#58;//github.com/uuu/rrr</code>
       * uuuさんのrrrリポジトリがこのコマンドを実行した場所に複製される。
 
    * <code>git clone --bare https&#58;//github.com/uuu/rrr</code>
-      * <code>--bare</code> : gitディレクトリだけを複製する
-      * 通常の作業には使えないのでただgitファイルが欲しいときに使う。
+      * 通常の作業には使えないのでただgitディレクトリが欲しいときに使う。
 
    ---
 
@@ -96,6 +98,8 @@
    <summary><code>remote</code> 登録されているリモートリポジトリを確認する</summary>
 
    ## <code>git remote</code>
+   #### オプション
+   | -v --verbose | URLも表示する |
    #### 例
    * <code>git remote</code>
       * 全てのリモート名を表示する
@@ -146,6 +150,10 @@
    <summary><code>push</code> ローカルリポジトリのブランチにあるコミットを対応するリモートリポジトリのブランチへ送信する</summary>
 
    ## <code>git push</code>
+   #### オプション
+   | --all | 全ブランチを対象にする |
+   | -u | 上流ブランチ(upstream)を設定する |
+   | -f --force | リモートリポジトリのブランチを上書きする |
    #### 例
    * <code>git push origin main</code>
       * この場合ローカルリポジトリのmainブランチのコミットがリモートリポジトリであるoriginのmainブランチに送信される。
@@ -159,14 +167,12 @@
 <!--      * 上流ブランチとそれに対応するローカル -->
 
    * <code>git push origin --all</code>
-      * <code>--all</code> : 全ブランチを対象にする
+      * 全てのブランチがpushされる
 
    * <code>git push -u origin main</code>
-      * <code>-u</code> : 上流ブランチ(upstream)を設定する
       * この場合はoriginのmainが上流ブランチとなる
 
    * <code>git push -f origin main</code>
-      * <code>-f</code> <code>--force </code> : リモートリポジトリのブランチを上書きする。
       * リモートリポジトリのブランチがローカルのブランチと全く同じ状態になる。
 
    ---
@@ -180,7 +186,7 @@
 ### ローカルリポジトリ関連
 
 <details>
-   <summary><code>init</code> gitディレクトリを作成する</summary>
+   <summary><code>init</code> gitディレクトリを初期化する</summary>
 
    ## <code>git init</code>
    #### 例
@@ -193,31 +199,32 @@
 </details>
 
 <!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
-
+<!-- 作業の歴史からなる世界線みたいなもの。基本は1つだけど枝分かれすることがある。 -->
 <br><br>
 ### ブランチ関連
-   > <code>ブランチ</code> : 作業の歴史からなる世界線みたいなもの。基本は1つだけど枝分かれすることがある。<br/>
+   > <code>ブランチ</code> : 英語的には枝って意味。作業の歴史からなる世界線みたいなもの。1つのコミットに紐づいている。結びついたコミットの親を辿っていくことで枝を成している。<br/>
    > ┗ 何に使うの? : リリース時に実装されるか分からない試験的な作業をするときとかメインのバージョンを崩したくないときに使う。<br/>
    > <code>上流ブランチ</code> : 別名アップストリーム(Upstream)。自分のローカルリポジトリと最新の状態を同期するための基準となるリモートブランチのこと。<br/>
    > ┗ 何に使うの? : git push や git pull を短く書きたいときとかに使う。<br/>
-   > <code>リモート追跡ブランチ</code> : リモートリポジトリのブランチをローカルに複製したもの。リモートとローカルで比較や結合などをするときにその都度リモートリポジトリと通信するより事前に保存したリモートリポジトリの複製とやり取りする方が安全かつ高速なのでこのようなものが作られた。<br/>
+   > <code>リモート追跡ブランチ</code> : リモートリポジトリのブランチが示すコミットをローカルに複製したもの。リモートとローカルで比較や結合などをするときにその都度リモートリポジトリと通信するより事前に保存したリモートリポジトリの複製とやり取りする方が安全かつ高速なのでこのようなものが作られた。<br/>
 
 <details>
    <summary><code>branch</code> ブランチの作成\名称変更</summary>
 
    ## <code>git branch</code>
+   #### オプション
+   | -M | 現在のブランチの名前が指定した名前へ強制的に変更される |
+   | -b | 指定のブランチを削除する |
    #### 例
    * <code>git branch aaa</code>
       * 新しくaaaというブランチを作る
       * ブランチの移動はされない。
 
    * <code>git branch -M bbb</code>
-      * <code>-M</code> : 現在のブランチの名前が指定した名前へ強制的に変更される。
-      * aaaという名前のブランチに居る状態でやった場合aaaがbbbに変更される。
+      * aaaという名前のブランチに居る状態でやった場合aaaの名前がbbbに変更される。
       * 同名のブランチがあったらそれが上書きされるので注意。
 
    * <code>git branch -b bbb</code>
-      * <code>-b</code> : 指定のブランチを削除する。
       * この場合bbbブランチが削除される。
 
    ---
@@ -228,12 +235,14 @@
    <summary><code>switch</code> ブランチの移動</summary>
 
    ## <code>git switch</code>
+   #### オプション
+   | -c | 新しくブランチを作ってからそこに移動する |
    #### 例
    * <code>git switch aaa</code>
       * aaaという名前のブランチがあればそこに移動する。なければ<code>fatal: invalid reference: aaa</code>(何かが間違っていて失敗した)というエラーが出る
 
-   * <code>git switch -c bbb</code> bbbという名前のブランチを新しく作ってからそこに移動される。
-      * <code>-c</code> : 新しくブランチを作ってからそこに移動する。
+   * <code>git switch -c bbb</code>
+      * bbbという名前のブランチを新しく作ってからそこに移動される。
       * 既に存在しているブランチを指定している場合は<code>fatal: a branch named 'bbb' already exists</code>というエラーが出る
 
    ---
@@ -258,7 +267,7 @@
    ## <code>git fetch</code>
    #### 例
    * <code>git fetch origin bbb</code>
-      * originのbbbブランチを使ってリモートにあるorigin/bbbというリモート追跡ブランチを更新する
+      * リモートリポジトリであるoriginのbbbブランチを使ってorigin/bbbというリモート追跡ブランチを更新する
       * originにbbbブランチがないと<code>fatal: couldn't find remote ref bbb</code>というエラーが出る
 
    ---
@@ -266,20 +275,21 @@
 </details>
 
 <details>
-   <summary><code>pull</code> リモートリ追跡ブランチを最新の状態してそれを今のブランチに統合する</summary>
+   <summary><code>pull</code> リモート追跡ブランチを最新の状態してそれを今のブランチに統合する</summary>
 
    ## <code>git pull</code>
    > fetchとmergeの組み合わせたのがpull。基本はmergeだが設定によってはrebaseになる場合がある。
 
+   #### オプション
+   | --allow-unrelated-histories | ブランチが共通のコミットを持たない場合に発生する警告を無視する |
    #### 例
    * <code>git pull origin aaa</code>
       * aaaという名前のリモート追跡ブランチを更新してそれを現在のブランチに結合
 
    * <code>git pull origin aaa --allow-unrelated-histories</code>
-      * <code>--allow-unrelated-histories</code> : ブランチが共通のコミットを持たない場合に発生する警告を無視する
       * aaaという名前のリモート追跡ブランチを更新してそれを強制的に現在のブランチへ結合
       * 現在滞在してるブランチと共通のコミットを持たないブランチをpullをするとき<code>fatal: refusing to merge unrelated histories</code>という警告が出る。
-         * これは関係ないリポジトリのブランチをmargeしてしまうとコードベースの破壊されるため。ちなみにfatalは致命的な結果をもたらすという意味。
+         * これは関係ないリポジトリのブランチをmargeしてしまうと殆どの場合はコードベースが破壊されるため。ちなみにfatalは致命的な結果をもたらすという意味。
 
    ---
 
@@ -292,10 +302,11 @@
 ### コミット関連
    > <code>ステージング(git add)</code> : 作業ディレクトリで行った変更をステージングエリアに登録するコマンド。<br/>
    > <code>ステージングエリア</code> : 次のコミットに含める変更を一時的に保存するエリア。Gitはステージングエリアにあるファイルしかコミットしてくれません。<br/>
-   > <code>コミット(git commit)</code> : 英語的には引き渡すって意味。その意味の通り、ステージングエリアに登録された変更を束ねてブランチへ引き渡すコマンド<br/>
+   > <code>コミット(git commit)</code> : ステージングエリアに登録された変更をオブジェクトとして保存するコマンド<br/>
+   > <code>コミットオブジェクト</code> : commitコマンドによって生成された変更が保存されているオブジェクト。ざっくり言うと自分のハッシュ、親のハッシュ、ステージの内容で構成されている。自分のコミットの前に作られたコミットを親として記録している。これによりコミットの時系列が分かるようになっている。<br/>
 
 <details>
-   <summary><code>add</code> 作業ディレクトリで行った変更をステージングエリアに登録する</summary>
+   <summary><code>add</code> 作業ディレクトリで行った変更をステージングエリアに追加する</summary>
 
    ## <code>git add</code> 
    #### 例
@@ -312,9 +323,12 @@
 <details>
    <summary><code>commit</code> ステージングエリアに登録された変更をブランチへ引き渡す</summary>
 
-   ## <code>git add</code> 
-   > <code>-m</code>オプションつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
-   > <code>-a</code>オプションを付けるとリポジトリに登録されているファイルのステージングを自動でやってくれる。新規のファイルはリポジトリに登録されていないのでgit addをしないとコミットできない。<br/>
+   ## <code>git commit</code> 
+   #### オプション
+   | -m | コメントを指定する |
+   | -a | リポジトリに登録されているファイルのステージングを自動で行う |
+   > <code>-m</code>をつけてコメントを一緒にしないとvimエディタが開かれてコメント書かされる(面倒くさい)からつけよう<br/>
+   > <code>-a</code>は新規のファイルだとステージングしてくれないのでそのときはgit addをしないといけない。<br/>
 
    #### 例
    * <code>git commit -m "abcdeを変更"</code>
@@ -358,6 +372,27 @@
    * <code>git restore --source c9f4fa0 text.txt</code> 
       * c9f4fa0のコミットのときのtext.txtに戻す
       * c9f4fa0はコミットハッシュ(コミットの識別番号)です。
+
+   ---
+
+</details>
+
+---
+
+## Github外
+### SSH関連
+<details>
+   <summary><code>ssh-keygen</code> 公開鍵と秘密鍵のペアを生成する (Windows)</summary>
+
+   ## <code>ssh-keygen</code>
+   | -t | アルゴリズムの指定 |
+   | -b | 鍵長の指定 |
+   | -f | 出力ファイル名の指定 |
+
+   #### 例
+   * <code>ssh-keygen -t rsa -b 4096 -m PEM -f sample.pem</code>
+      * 4069の長さでrsa方式の鍵をPEM形式でsample.pemとして出力する
+      * <code> ~/.ssh</code> に出力される。
 
    ---
 
