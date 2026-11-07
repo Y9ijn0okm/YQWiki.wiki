@@ -92,6 +92,9 @@
          * 例えば<code>clone</code>はリモートに関する設定を参照する仕組みがないのでoriginが使えない。
       * 名前を変えれば複数登録できる。originという名前は使わなくてもいい。Yoriginだったりorangeだったり好きな名前にするといい。
 
+   * <code>git remote add origin git@github.com:uuu/rrr</code>
+      * SSHの場合はURLの部分を↑のようにする。uuuは自分のユーザー名、rrrはリポジトリ名に変える。
+
    ---
 
 </details>
@@ -306,7 +309,7 @@
 <br><br>
 
 ### コミット関連
-   > <code>ステージング(git add)</code> : 作業ディレクトリで行った変更をステージングエリアに登録するコマンド。<br/>
+   > <code>ステージング(git add)</code> : 作業ディレクトリで行った変更をステージングエリアに追加するコマンド。<br/>
    > <code>ステージングエリア</code> : 次のコミットに含める変更を一時的に保存するエリア。Gitはステージングエリアにあるファイルしかコミットしてくれません。<br/>
    > <code>コミット(git commit)</code> : ステージングエリアに登録された変更をオブジェクトとして保存するコマンド<br/>
    > <code>コミットオブジェクト</code> : commitコマンドによって生成されたオブジェクト。ざっくり言うと自分のハッシュ、親のハッシュ、ステージの内容で構成されている。親は自分のコミットの前に作られたコミットのことでこれによりコミットの時系列が分かるようになっている。<br/>
@@ -315,12 +318,25 @@
    <summary><code>add</code> 作業ディレクトリで行った変更をステージングエリアに追加する</summary>
 
    ## <code>git add</code> 
+   #### オプション
+   * <code>-A</code> <code>--all</code> 全ての新規/更新/削除をステージに追加する
+   * <code>-u</code> 全ての更新/削除をステージに追加する
+   * <code>-p</code> 特定の変更だけを選んでステージに追加する
+   > 一度もステージ、コミットしたことがないファイルが新規に該当します
+
    #### 例
    * <code>git add .</code>
-      * 全ての変更をステージに登録する
+      * 全ての新規/更新をステージに追加する
 
    * <code>git add text.txt</code>
-      * text.txtの変更をステージに登録加する
+      * text.txtをステージに追加する
+
+   * <code>git add -A</code>
+   * <code>git add --all</code>
+
+   * <code>git add -u</code>
+
+   * <code>git add -p</code>
 
    ---
 
@@ -351,6 +367,49 @@
 
 <br><br>
 
+### 確認系
+
+<details>
+   <summary><code>status</code> ステージの状況を確認する</summary>
+
+   ## <code>git status</code> 
+   #### 例
+   * <code>git status</code> 
+      * ステージの状況を確認する
+      * <code>Changes not staged for commit:</code>がステージにないファイル。赤色で表示される。
+      * <code>Changes to be committed:</code>がステージにあるファイル。緑色で表示される。
+      * <code>Untracked files:</code>は一度もステージングorコミットをしたことがないファイル。
+
+   ---
+
+</details>
+
+<details>
+   <summary><code>diff</code> 差分を表示する</summary>
+
+   ## <code>git diff</code> 
+   #### オプション
+   * <code>--stat</code> 簡素化する
+   #### 例
+   * <code>git diff</code> 
+      * 以前のコミットと比べて変わったファイルとその変更点を表示する
+
+   * <code>git diff --stat</code>  
+      * 以前のコミットと比べて変わったファイルを表示する
+
+   * <code>git diff 1103304 8a6194</code> 
+      * ハッシュが1103304のコミットと8a6194のコミットを比べて変わったファイルとその変更点を表示する
+
+   * <code>git diff 1103304 8a6194 --stat</code> 
+      * ハッシュが1103304のコミットと8a6194のコミットを比べて変わったファイルを表示する
+
+   ---
+
+</details>
+<!-- ----------------------------------------------------------------------------------------------------------------------------------- -->
+
+<br><br>
+
 ### 取り消し、復元関連
 
 <details>
@@ -358,7 +417,7 @@
 
    ## <code>git restore --staged</code> 
    #### 例
-   * <code>git restore --staged</code> 
+   * <code>git restore --staged .</code> 
       * 全てのaddを取り消す
 
    * <code>git restore --staged text.txt</code> 
@@ -374,14 +433,18 @@
 
    ## <code>git restore --source</code> 
    #### 例
-
    * <code>git restore --source c9f4fa0 text.txt</code> 
       * c9f4fa0のコミットのときのtext.txtに戻す
       * c9f4fa0はコミットハッシュ(コミットの識別番号)です。
 
+   * <code>git restore --source c9f4fa0 .</code> 
+      * 全てのファイルをc9f4fa0の状態に戻す
+
    ---
 
 </details>
+
+<br><br>
 
 ---
 
